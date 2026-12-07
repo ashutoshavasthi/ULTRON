@@ -155,7 +155,7 @@ class Ckt:
         else:
             self.ax.add_patch(Circle(c, r, fc="white", ec=INK, lw=LW, zorder=4))
         self.arrow(self._g(p, u, n, L / 2 - r * 0.6, 0), self._g(p, u, n, L / 2 + r * 0.6, 0), ms=9)
-        self._label(p, u, n, L, label, side, off=0.72)
+        self._label(p, u, n, L, label, side, off=1.0 if dependent else 0.72)
 
     # ---------- diodes (anode at p, cathode at q) ----------
     def _diode_base(self, p, q, kind="plain", label=None, side="up"):
@@ -235,6 +235,103 @@ class Ckt:
         if label_c: self.text(X(0.42), Y(1.0), label_c, ha="left" if not mirror else "right", size=10.5)
         if label_e: self.text(X(0.42), Y(-1.0), label_e, ha="left" if not mirror else "right", size=10.5)
         return {"B": (X(-0.9), cy), "C": (X(0.25), Y(1.0)), "E": (X(0.25), Y(-1.0))}
+
+    # ---------- field-effect transistors ----------
+    def _fet_leads(self, cx, cy, m, yd, ys):
+        X = lambda dx: cx + m * dx
+        self.line((X(0), cy + yd), (X(0.45), cy + yd), (X(0.45), cy + 1.0))
+        self.line((X(0), cy - ys), (X(0.45), cy - ys), (X(0.45), cy - 1.0))
+        return X
+
+    def _fet_labels(self, X, cx, cy, m, lg, ld, ls):
+        ha = "left" if m > 0 else "right"
+        if lg: self.text(X(-1.05), cy + 0.2, lg, ha="right" if m > 0 else "left", size=10.5)
+        if ld: self.text(X(0.62), cy + 1.0, ld, ha=ha, size=10.5)
+        if ls: self.text(X(0.62), cy - 1.0, ls, ha=ha, size=10.5)
+
+    def jfet(self, cx, cy, kind="n", circle=True, label_g=None, label_d=None, label_s=None, mirror=False):
+        """JFET symbol. G=(cx-0.9,cy), D=(cx+0.45,cy+1), S=(cx+0.45,cy-1). Arrow on gate: in for n, out for p."""
+        m = -1 if mirror else 1
+        if circle:
+            self.ax.add_patch(Circle((cx + m * 0.1, cy), 0.68, fc="white", ec=INK, lw=LW, zorder=3))
+        self.line((cx, cy + 0.55), (cx, cy - 0.55), lw=3.0)
+        X = self._fet_leads(cx, cy, m, 0.38, 0.38)
+        gy = cy - 0.38
+        self.line((X(-0.9), gy), (X(0), gy))
+        if kind == "n":
+            self.arrow((X(-0.5), gy), (X(-0.06), gy), ms=11)
+        else:
+            self.arrow((X(-0.06), gy), (X(-0.5), gy), ms=11)
+        self._fet_labels(X, cx, gy, m, label_g, None, None)
+        self._fet_labels(X, cx, cy, m, None, label_d, label_s)
+        return {"G": (X(-0.9), gy), "D": (X(0.45), cy + 1.0), "S": (X(0.45), cy - 1.0)}
+
+    def mosfet(self, cx, cy, kind="n", mode="enh", circle=True, body=True, label_g=None, label_d=None, label_s=None,
+               mirror=False, ss_terminal=False):
+        """MOSFET symbol. mode='enh' (broken channel) or 'dep' (solid). Substrate arrow in for n, out for p.
+        body=True ties substrate to source (3-terminal); ss_terminal=True brings SS out to the right instead."""
+        m = -1 if mirror else 1
+        X = lambda dx: cx + m * dx
+        if circle:
+            self.ax.add_patch(Circle((X(0.08), cy), 0.72, fc="white", ec=INK, lw=LW, zorder=3))
+        # gate plate
+        self.line((X(-0.28), cy + 0.5), (X(-0.28), cy - 0.5), lw=2.0)
+        gy = cy - 0.4
+        self.line((X(-0.9), gy), (X(-0.28), gy))
+        if mode == "enh":
+            for a, b in ((0.58, 0.26), (0.14, -0.14), (-0.26, -0.58)):
+                self.line((X(0), cy + a), (X(0), cy + b), lw=2.6)
+        else:
+            self.line((X(0), cy + 0.58), (X(0), cy - 0.58), lw=2.6)
+        self._fet_leads(cx, cy, m, 0.42, 0.42)
+        # substrate
+        self.line((X(0), cy), (X(0.45), cy))
+        if kind == "n":
+            self.arrow((X(0.45), cy), (X(0.06), cy), ms=10)
+        else:
+            self.arrow((X(0.06), cy), (X(0.45), cy), ms=10)
+        if ss_terminal:
+            self.line((X(0.45), cy), (X(1.0), cy)); self.text(X(1.15), cy, "SS", ha="left" if m > 0 else "right", size=9.5)
+        elif body:
+            self.line((X(0.45), cy), (X(0.45), cy - 0.42))
+        self._fet_labels(X, cx, gy, m, label_g, None, None)
+        self._fet_labels(X, cx, cy, m, None, label_d, label_s)
+        return {"G": (X(-0.9), gy), "D": (X(0.45), cy + 1.0), "S": (X(0.45), cy - 1.0)}
+
+    # ---------- instruments and misc ----------
+    def meter(self, p, q, letter="V", label=None, side="up", r=0.38):
+        p, q, L, u, n = self._frame(p, q)
+        self._leads(p, q, L, u, n, 2 * r)
+        c = self._g(p, u, n, L / 2, 0)
+        self.ax.add_patch(Circle(c, r, fc="white", ec=INK, lw=LW, zorder=4))
+        self.text(c[0], c[1], letter, size=10.5, weight="bold")
+        self._label(p, u, n, L, label, side, off=0.75, size=9.5)
+
+    def pot(self, p, q, label=None, side="up", body=1.1):
+        """variable resistor: zig-zag with a diagonal arrow"""
+        self.res(p, q, label, side, body)
+        p_, q_, L, u, n = self._frame(p, q)
+        a = self._g(p_, u, n, L / 2 - 0.45, -0.45); b = self._g(p_, u, n, L / 2 + 0.45, 0.45)
+        self.arrow(a, b, ms=9, lw=1.3)
+
+    def transformer(self, x, ybot, ytop, ct=False, gap=0.55):
+        """vertical transformer: primary coil at x (bumps left), secondary at x+gap (bumps right).
+        Returns dict with primary ends P1(top),P2(bottom) and secondary S1(top),S2(bottom),CT (if ct)."""
+        self.ind((x, ybot), (x, ytop), None, body=ytop - ybot - 0.1)
+        xs = x + gap
+        self.ind((xs, ytop), (xs, ybot), None, body=ytop - ybot - 0.1)
+        for dx in (0.22, 0.33):
+            self.line((x + dx, ybot + 0.05), (x + dx, ytop - 0.05), lw=1.4)
+        out = {"P1": (x, ytop), "P2": (x, ybot), "S1": (xs, ytop), "S2": (xs, ybot)}
+        if ct:
+            ym = (ytop + ybot) / 2
+            out["CT"] = (xs + 0.25, ym)
+            self.line((xs + 0.12, ym), (xs + 0.25, ym))
+        return out
+
+    def plusminus(self, x, y1, y2, dx=0.0, size=10):
+        """+ at (x,y1), − at (x,y2) (polarity marks)"""
+        self.text(x + dx, y1, "+", size=size); self.text(x + dx, y2, "−", size=size)
 
     def save(self, name, out="../figs/"):
         self.fig.savefig(f"{out}{name}.svg", transparent=False, facecolor="white")
