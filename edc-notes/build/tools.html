@@ -55,6 +55,55 @@
 <div><label>Emitter bypassed for ac?</label><select id="b-by"><option value="1">Yes (C<sub>E</sub> present)</option><option value="0">No</option></select></div></div>
 <div class="out" id="b-out"></div></div>
 
+<div class="tool" id="t-stab"><h3>7 · Stability factor S (Chapter 20)</h3>
+<div class="grid">
+<div><label>Circuit</label><select id="s-cfg"><option value="fixed">Fixed bias</option><option value="emitter">Emitter (self) bias</option><option value="divider" selected>Voltage divider</option><option value="cfb">Collector feedback</option></select></div>
+<div><label>β</label><input id="s-beta" type="number" value="55" step="any"></div>
+<div><label>R<sub>B</sub> or R<sub>Th</sub> (kΩ)</label><input id="s-rb" type="number" value="9" step="any"></div>
+<div><label>R<sub>E</sub> (kΩ)</label><input id="s-re" type="number" value="1" step="any"></div>
+<div><label>R<sub>C</sub> (kΩ)</label><input id="s-rc" type="number" value="5.6" step="any"></div>
+<div><label>ΔI<sub>CO</sub> (µA)</label><input id="s-dico" type="number" value="1" step="any"></div></div>
+<div class="out" id="s-out"></div></div>
+
+<div class="tool" id="t-fet"><h3>8 · FET dc bias and CS gain (Chapters 23–25)</h3>
+<div class="grid">
+<div><label>Device / circuit</label><select id="q-cfg"><option value="fixed">JFET fixed bias</option><option value="self">JFET / D-MOS self-bias</option><option value="div" selected>JFET / D-MOS divider</option><option value="efb">E-MOSFET drain feedback</option><option value="ediv">E-MOSFET divider</option></select></div>
+<div><label>V<sub>DD</sub> (V)</label><input id="q-vdd" type="number" value="16" step="any"></div>
+<div><label>I<sub>DSS</sub> (mA) or k (mA/V²)</label><input id="q-idss" type="number" value="8" step="any"></div>
+<div><label>V<sub>P</sub> (V, negative) or V<sub>T</sub> (V)</label><input id="q-vp" type="number" value="-4" step="any"></div>
+<div><label>V<sub>GG</sub> (V, fixed bias)</label><input id="q-vgg" type="number" value="2" step="any"></div>
+<div><label>R<sub>1</sub> (kΩ)</label><input id="q-r1" type="number" value="2100" step="any"></div>
+<div><label>R<sub>2</sub> (kΩ)</label><input id="q-r2" type="number" value="270" step="any"></div>
+<div><label>R<sub>D</sub> (kΩ)</label><input id="q-rd" type="number" value="2.4" step="any"></div>
+<div><label>R<sub>S</sub> (kΩ)</label><input id="q-rs" type="number" value="1.5" step="any"></div>
+<div><label>r<sub>d</sub> (kΩ, 0 = ∞)</label><input id="q-rdd" type="number" value="0" step="any"></div></div>
+<div class="out" id="q-out"></div></div>
+
+<div class="tool" id="t-hpi"><h3>9 · h-parameters → hybrid-π (Chapter 19)</h3>
+<div class="grid">
+<div><label>I<sub>C</sub> (mA)</label><input id="h-ic" type="number" value="1.3" step="any"></div>
+<div><label>h<sub>ie</sub> (kΩ)</label><input id="h-hie" type="number" value="1.1" step="any"></div>
+<div><label>h<sub>re</sub></label><input id="h-hre" type="number" value="0.00025" step="any"></div>
+<div><label>h<sub>fe</sub></label><input id="h-hfe" type="number" value="50" step="any"></div>
+<div><label>h<sub>oe</sub> (µA/V)</label><input id="h-hoe" type="number" value="25" step="any"></div>
+<div><label>f<sub>T</sub> (MHz)</label><input id="h-ft" type="number" value="80" step="any"></div>
+<div><label>C<sub>c</sub> (pF)</label><input id="h-cc" type="number" value="3" step="any"></div></div>
+<div class="out" id="h-out"></div></div>
+
+<div class="tool" id="t-freq"><h3>10 · Cut-off frequencies of a CE amplifier (Chapter 26)</h3>
+<div class="grid">
+<div><label>R<sub>s</sub> (kΩ)</label><input id="w-rs" type="number" value="1" step="any"></div>
+<div><label>R<sub>1</sub> ‖ R<sub>2</sub> (kΩ)</label><input id="w-rb" type="number" value="8" step="any"></div>
+<div><label>β</label><input id="w-b" type="number" value="100" step="any"></div>
+<div><label>r<sub>e</sub> (Ω)</label><input id="w-re" type="number" value="15.76" step="any"></div>
+<div><label>R<sub>E</sub> (kΩ)</label><input id="w-rE" type="number" value="2" step="any"></div>
+<div><label>R<sub>C</sub> (kΩ)</label><input id="w-rc" type="number" value="4" step="any"></div>
+<div><label>R<sub>L</sub> (kΩ)</label><input id="w-rl" type="number" value="2.2" step="any"></div>
+<div><label>C<sub>s</sub>, C<sub>C</sub>, C<sub>E</sub> (µF)</label><input id="w-caps" type="text" value="10, 1, 20"></div>
+<div><label>C<sub>be</sub>, C<sub>bc</sub>, C<sub>ce</sub> (pF)</label><input id="w-cint" type="text" value="36, 4, 1"></div>
+<div><label>C<sub>Wi</sub>, C<sub>Wo</sub> (pF)</label><input id="w-cw" type="text" value="6, 8"></div></div>
+<div class="out" id="w-out"></div></div>
+
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -116,5 +165,49 @@
       txt+='AC: r_e = '+f(re)+' Ω\n    Z_i = '+f(Zi)+' Ω   Z_o = R_E‖r_e = '+f(Zo)+' Ω\n    A_v = '+f(Av)+' (in phase)';
     } else { txt+='AC for collector feedback needs R_F1/R_F2 (see Chapter 18).'; }
     $('b-out').textContent=txt;});
+  function nums(i){return $(i).value.split(',').map(function(x){return parseFloat(x)})}
+  // 7 stability
+  on(['s-cfg','s-beta','s-rb','s-re','s-rc','s-dico'],function(){
+    var c=$('s-cfg').value,b=v('s-beta'),RB=v('s-rb'),RE=v('s-re'),RC=v('s-rc'),d,S;
+    if(c==='fixed'){d=0}else if(c==='cfb'){d=-RC/(RB+RC)}else{d=-RE/(RB+RE)}
+    S=(b+1)/(1-b*d);
+    $('s-out').textContent='∂I_B/∂I_C = '+f(d)+'\nS = (β+1)/(1 − β·∂I_B/∂I_C) = '+f(S)+'   (range 1 … '+f(b+1)+')\nΔI_C = S·ΔI_CO = '+f(S*v('s-dico'))+' µA\n'+(S<=25?'✓ S below 25: good stability':'⚠ S above 25: poor stability');});
+  // 8 fet
+  on(['q-cfg','q-vdd','q-idss','q-vp','q-vgg','q-r1','q-r2','q-rd','q-rs','q-rdd'],function(){
+    var c=$('q-cfg').value,VDD=v('q-vdd'),P=v('q-idss'),Vx=v('q-vp'),RD=v('q-rd'),RS=v('q-rs'),rd=v('q-rdd'),VG=0,ID,VGS,gm,txt='';
+    var enh=(c==='efb'||c==='ediv');
+    if(c==='div'||c==='ediv'){VG=VDD*v('q-r2')/(v('q-r1')+v('q-r2'))}
+    if(c==='fixed'){VGS=-v('q-vgg');RS=0;ID=P*Math.pow(1-VGS/Vx,2)}
+    else{
+      // V_GS = a - ID*R ; solve device law by bisection on valid branch
+      var a,R; if(c==='self'){a=0;R=RS}else if(c==='div'){a=VG;R=RS}else if(c==='efb'){a=VDD;R=RD+RS}else{a=VG;R=RS}
+      var law=function(vgs){return enh?(vgs>Vx?P*Math.pow(vgs-Vx,2):0):(vgs>Vx?P*Math.pow(1-vgs/Vx,2):0)};
+      var lo=enh?Vx:Vx,hi=a,g=function(x){return law(x)-(a-x)/R};
+      for(var i=0;i<200;i++){var m=(lo+hi)/2;if(g(m)>0)hi=m;else lo=m}
+      VGS=(lo+hi)/2;ID=(a-VGS)/R;
+    }
+    var VDS=(c==='efb')?VGS:VDD-ID*(RD+RS);
+    gm=enh?2*P*(VGS-Vx):2*P/Math.abs(Vx)*(1-VGS/Vx);
+    var RDp=rd>0?1/(1/rd+1/RD):RD;
+    txt=(VG?'V_G = '+f(VG)+' V\n':'')+'Q-point: I_D = '+f(ID)+' mA   V_GS = '+f(VGS)+' V   V_DS = '+f(VDS)+' V\n';
+    if(!enh&&VDS<VGS-Vx)txt+='⚠ V_DS below V_GS − V_P: ohmic region, not saturation\n';
+    txt+='g_m = '+f(gm)+' mS\nCS gain, R_S bypassed: A_v = −g_m(r_d‖R_D) = '+f(-gm*RDp);
+    if(RS>0&&c!=='efb')txt+='\nCS gain, R_S unbypassed: A_v = '+f(-gm*RD/(1+gm*RS+(rd>0?(RD+RS)/rd:0)));
+    $('q-out').textContent=txt;});
+  // 9 hybrid-pi
+  on(['h-ic','h-hie','h-hre','h-hfe','h-hoe','h-ft','h-cc'],function(){
+    var gm=v('h-ic')/26,rbe=v('h-hfe')/gm,rbb=v('h-hie')*1e3-rbe,rbc=rbe/v('h-hre'),gbc=1/rbc,rce=1/(v('h-hoe')*1e-6-(1+v('h-hfe'))*gbc);
+    var Ce=gm/(2*Math.PI*v('h-ft')*1e6),fb=1/(2*Math.PI*rbe*(Ce+v('h-cc')*1e-12));
+    $('h-out').textContent='g_m = I_C/V_T = '+f(gm*1e3)+' mA/V\nr_b\'e = h_fe/g_m = '+f(rbe)+' Ω\nr_bb\' = h_ie − r_b\'e = '+f(rbb)+' Ω\nr_b\'c = r_b\'e/h_re = '+f(rbc/1e6)+' MΩ\nr_ce = 1/(h_oe − (1+h_fe)g_b\'c) = '+f(rce/1e3)+' kΩ\nC_e = g_m/2πf_T = '+f(Ce*1e12)+' pF\nf_β = '+f(fb/1e6)+' MHz   valid up to ≈ f_T/3 = '+f(v('h-ft')/3)+' MHz';});
+  // 10 frequency response
+  on(['w-rs','w-rb','w-b','w-re','w-rE','w-rc','w-rl','w-caps','w-cint','w-cw'],function(){
+    var Rs=v('w-rs')*1e3,RB=v('w-rb')*1e3,b=v('w-b'),re=v('w-re'),RE=v('w-rE')*1e3,RC=v('w-rc')*1e3,RL=v('w-rl')*1e3;
+    var C=nums('w-caps'),Ci_=nums('w-cint'),Cw=nums('w-cw'),p2=2*Math.PI;
+    var Ri=1/(1/RB+1/(b*re)),RCL=1/(1/RC+1/RL),Av=-RCL/re;
+    var fLS=1/(p2*(Rs+Ri)*C[0]*1e-6),fLC=1/(p2*(RL+RC)*C[1]*1e-6),Rsp=1/(1/Rs+1/RB),Re=1/(1/RE+1/(Rsp/b+re)),fLE=1/(p2*Re*C[2]*1e-6);
+    var CMi=(1-Av)*Ci_[1],CMo=(1-1/Av)*Ci_[1],Cin=Cw[0]+Ci_[0]+CMi,Co=Cw[1]+Ci_[2]+CMo;
+    var Rthi=1/(1/Rs+1/RB+1/(b*re)),fHi=1/(p2*Rthi*Cin*1e-12),fHo=1/(p2*RCL*Co*1e-12);
+    var fL=Math.max(fLS,fLC,fLE),fH=Math.min(fHi,fHo),fb=1/(p2*b*re*(Ci_[0]+Ci_[1])*1e-12);
+    $('w-out').textContent='Mid-band A_v = '+f(Av)+' ('+f(20*Math.log10(Math.abs(Av)))+' dB)\nf_LS = '+f(fLS)+' Hz   f_LC = '+f(fLC)+' Hz   f_LE = '+f(fLE)+' Hz  (R_e = '+f(Re)+' Ω)\n→ f_L = '+f(fL)+' Hz\nC_Mi = '+f(CMi)+' pF   C_i = '+f(Cin)+' pF   C_o = '+f(Co)+' pF\nf_Hi = '+f(fHi/1e3)+' kHz   f_Ho = '+f(fHo/1e3)+' kHz\n→ f_H = '+f(fH/1e3)+' kHz   BW ≈ '+f((fH-fL)/1e3)+' kHz\nf_β = '+f(fb/1e6)+' MHz   f_T = '+f(b*fb/1e6)+' MHz';});
 })();
 </script>

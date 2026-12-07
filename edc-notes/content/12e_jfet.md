@@ -131,9 +131,9 @@ For an **n-channel** JFET $V_P$ is **negative** and $V_{GS}$ ranges from $V_P$ t
 
 | Parameter | Definition | Meaning / typical |
 |---|---|---|
-| **AC drain resistance** $r_d$ | $r_d=\dfrac{\Delta V_{DS}}{\Delta I_D}\Big|_{V_{GS}\text{ const}}$ | inverse slope of a drain curve in saturation; 10–100 kΩ ("dynamic drain resistance") |
-| **Transconductance** $g_m$ | $g_m=\dfrac{\Delta I_D}{\Delta V_{GS}}\Big|_{V_{DS}\text{ const}}$ | slope of the transfer curve; siemens (S, mho); also $g_{fs}$, $y_{fs}$; 1–10 mS |
-| **Amplification factor** $\mu$ | $\mu=\dfrac{\Delta V_{DS}}{\Delta V_{GS}}\Big|_{I_D\text{ const}}$ | dimensionless; $\mu=g_mr_d$ |
+| **AC drain resistance** $r_d$ | $r_d=\dfrac{\Delta V_{DS}}{\Delta I_D}\Big\vert _{V_{GS}\text{ const}}$ | inverse slope of a drain curve in saturation; 10–100 kΩ ("dynamic drain resistance") |
+| **Transconductance** $g_m$ | $g_m=\dfrac{\Delta I_D}{\Delta V_{GS}}\Big\vert _{V_{DS}\text{ const}}$ | slope of the transfer curve; siemens (S, mho); also $g_{fs}$, $y_{fs}$; 1–10 mS |
+| **Amplification factor** $\mu$ | $\mu=\dfrac{\Delta V_{DS}}{\Delta V_{GS}}\Big\vert _{I_D\text{ const}}$ | dimensionless; $\mu=g_mr_d$ |
 | **DC drain resistance** $R_{DS}$ | $R_{DS}=\dfrac{V_{DS}}{I_D}$ | static (ohmic) resistance |
 | **Power dissipation** $P_D$ | $P_D=V_{DS}I_D$ | must stay below the rating |
 

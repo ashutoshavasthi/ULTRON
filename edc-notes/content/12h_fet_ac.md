@@ -6,7 +6,7 @@
 | Word / symbol | Plain meaning |
 |---|---|
 | $g_m$ | transconductance at the Q-point: ac drain current per volt of ac gate–source voltage |
-| $g_{m0}$ | $g_m$ at $V_{GS}=0$: $2I_{DSS}/|V_P|$ |
+| $g_{m0}$ | $g_m$ at $V_{GS}=0$: $2I_{DSS}/\vert V_P\vert $ |
 | $y_{fs}$ | data-sheet name for $g_m$ ("forward transfer admittance") |
 | $r_d$ | ac drain (output) resistance $=1/y_{os}$ |
 | $y_{os}$ | data-sheet output admittance (µS) |

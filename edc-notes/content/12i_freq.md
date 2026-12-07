@@ -12,7 +12,7 @@
 | Cut-off (corner, −3 dB, half-power) frequency | where the gain has fallen to $0.707$ of mid-band |
 | $f_L$, $f_H$ | lower and upper cut-off frequencies |
 | Bandwidth BW | $f_H-f_L$ (≈ $f_H$) |
-| Decibel (dB) | logarithmic gain unit: $20\log_{10}|A_v|$ |
+| Decibel (dB) | logarithmic gain unit: $20\log_{10}\vert A_v\vert $ |
 | Bode plot | gain in dB against frequency on a log scale |
 | $C_s$, $C_C$, $C_E$ | input coupling, output coupling and emitter bypass capacitors |
 | $C_{be}$, $C_{bc}$, $C_{ce}$ | internal junction capacitances of the transistor |
@@ -45,7 +45,7 @@ The page writes $R+X_C$ in the denominator. $R$ and $X_C$ are 90° apart, so the
 
 ### Decibels and the Bode plot <span class="tag">extra</span>
 
-| $|A_v|$ | 1 | 0.707 | 0.5 | 0.1 | 10 | 100 | 1000 |
+| $\vert A_v\vert $ | 1 | 0.707 | 0.5 | 0.1 | 10 | 100 | 1000 |
 |---|---|---|---|---|---|---|---|
 | dB | 0 | −3 | −6 | −20 | +20 | +40 | +60 |
 

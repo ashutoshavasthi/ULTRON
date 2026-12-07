@@ -278,10 +278,10 @@ $$V_i=h_{11}I_i+h_{12}V_o,\qquad I_o=h_{21}I_i+h_{22}V_o.$$
 
 | Parameter | Definition | Meaning | CE name |
 |---|---|---|---|
-| $h_{11}$ | $\dfrac{V_i}{I_i}\Big|_{V_o=0}$ | **input impedance** | $h_{ie}$ |
-| $h_{12}$ | $\dfrac{V_i}{V_o}\Big|_{I_i=0}$ | **reverse voltage ratio** | $h_{re}$ |
-| $h_{21}$ | $\dfrac{I_o}{I_i}\Big|_{V_o=0}$ | **forward current ratio** | $h_{fe}$ |
-| $h_{22}$ | $\dfrac{I_o}{V_o}\Big|_{I_i=0}$ | **output admittance** | $h_{oe}$ |
+| $h_{11}$ | $\dfrac{V_i}{I_i}\Big\vert _{V_o=0}$ | **input impedance** | $h_{ie}$ |
+| $h_{12}$ | $\dfrac{V_i}{V_o}\Big\vert _{I_i=0}$ | **reverse voltage ratio** | $h_{re}$ |
+| $h_{21}$ | $\dfrac{I_o}{I_i}\Big\vert _{V_o=0}$ | **forward current ratio** | $h_{fe}$ |
+| $h_{22}$ | $\dfrac{I_o}{V_o}\Big\vert _{I_i=0}$ | **output admittance** | $h_{oe}$ |
 
 {{fig c_hybrid|Hybrid model: input resistance $h_{ie}$, reverse-voltage source $h_{re}V_o$, current source $h_{fe}I_i$, output admittance $h_{oe}$ ($=1/r_o$). Usually $h_{re}$ is ignored.|78}}
 

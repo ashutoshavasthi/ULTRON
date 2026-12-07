@@ -25,7 +25,7 @@
 | $C_c$ ($C_{b'c}$, $C_\mu$) | collector-junction **transition** (depletion) capacitance |
 | $g_{b'e},g_{b'c},g_{ce}$ | conductances $1/r_{b'e}$, $1/r_{b'c}$, $1/r_{ce}$ |
 | $f_T$ | frequency at which the short-circuit CE current gain falls to **1** |
-| $f_\beta$ | frequency at which $|h_{fe}|$ falls to $0.707\,h_{fe}$ (−3 dB) |
+| $f_\beta$ | frequency at which $\vert h_{fe}\vert $ falls to $0.707\,h_{fe}$ (−3 dB) |
 | $D_B$, $W$ | diffusion constant of minority carriers in the base; base width |
 :::
 
@@ -201,7 +201,7 @@ The algebra on the slide ends with $f\ll3f_T$, then the text says "valid up to a
 
 ## 19.7 How the parameters vary (slides p. 27)
 
-| Parameter | as $|I_C|$ increases | as $|V_{CE}|$ increases | as $T$ increases |
+| Parameter | as $\vert I_C\vert $ increases | as $\vert V_{CE}\vert $ increases | as $T$ increases |
 |---|---|---|---|
 | $g_m$ | increases | independent | decreases |
 | $r_{b'e}$ | decreases | increases | increases |

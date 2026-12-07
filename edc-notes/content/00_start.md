@@ -1,7 +1,7 @@
 <div class="cover">
 <div class="kicker">Electronic Devices &amp; Circuits</div>
 <h1 class="notoc">EDC: The Complete Mastery Notes</h1>
-<div class="sub">Unit I (diodes, special devices, semiconductor physics, rectifiers, filters) + Unit II (transistors: biasing and AC analysis)<br>Built from <b>every file you sent</b> (19 PDFs and 3 photos), in the order your class taught it.</div>
+<div class="sub">Unit I (diodes, special devices, semiconductor physics, rectifiers, filters) + Unit II (BJT biasing, AC analysis, hybrid-π, stability, Darlington) + FETs (JFET, MOSFET, CMOS, biasing, AC analysis) + frequency response + labs<br>Built from <b>every file you sent</b> (40 files: three sets of handwritten class notes, PDFs, slides and photos), in the order your class taught it.</div>
 </div>
 
 # Start here {.first}
@@ -22,7 +22,7 @@ Each chapter is built the same way, so you always know where you are:
 
 ## The order of the course (your timeline)
 
-Your handwritten class notes (*EDC-25-09-26*, 54 pages) are the timeline. Chapters follow that order. Chapter 0 and Chapter 1 are extra "from zero" chapters so nothing later feels like magic.
+Your three sets of handwritten class notes are the timeline: *EDC-25-09-26* (54 pages, Ch. 1–18), then *EDC 19-10-26* (8 pages, §18.10 and Ch. 19), then *EDC Notes – End Notes* (24 pages, Ch. 20–26). Chapters follow that order. Chapter 0 and Chapter 1 are extra "from zero" chapters so nothing later feels like magic.
 
 | Ch. | Topic | Class notes pages | Other source files used |
 |---|---|---|---|
@@ -45,10 +45,19 @@ Your handwritten class notes (*EDC-25-09-26*, 54 pages) are the timeline. Chapte
 | 16 | BJT basics, regions, Q-point, load line (**Unit II**) | 39 | *ECE BJT FOT DU* |
 | 17 | DC biasing circuits | 39–45 | *ECE BJT FOT DU* |
 | 18 | AC analysis: $r_e$ model, hybrid model | 46–54 | *AC Analysis re model*, three SCAN files |
-| 19 | The lab: BJT characteristics (BC547) | photos | 3 images |
-| 20 | One-page formula sheet | all | |
-| 21 | Mock exam | all | |
-| 22 | Errata, coverage checklist, glossary | all | |
+| 18 | §18.10 every CE circuit with the $h$-model | 19-10-26 pp. 1–7 | SCAN files |
+| 19 | Small-signal and hybrid-π (Giacoletto) model | 19-10-26 pp. 7–8 | *BJT Small Signals Model*, *Hybrid-Pie-Model* |
+| 20 | Bias stability, thermal runaway, compensation | End Notes pp. 1–6, 24 | *Transistor Biasing, Compensation & Thermal Stability* |
+| 21 | Darlington pair and current mirror | End Notes pp. 7–8 | – |
+| 22 | FET and the JFET | End Notes pp. 9–10, 15 | *FET Construction and Analysis* |
+| 23 | JFET dc biasing | End Notes pp. 11–14 | *Fet-Dc-Biasing*, *FET Biasing* (pptx) |
+| 24 | MOSFETs (D, E), handling, CMOS, MOSFET biasing | End Notes p. 16 | *Mosfet_Final*, *FET Construction*, *Fet-Dc-Biasing* |
+| 25 | FET small-signal (ac) analysis | End Notes pp. 17–20 | *FET Construction* |
+| 26 | Frequency response | End Notes pp. 21–23 | *Hybrid-Pie-Model* |
+| 27 | The lab: BJT characteristics (BC547), CB/CE sheets, rectifiers | photos | 3 images, *CB and CE Configuration*, *Rectifier* lab manual |
+| 28 | One-page formula sheet | all | |
+| 29 | Mock exam | all | |
+| 30 | Errata, coverage checklist, glossary | all | |
 | T | Interactive calculators | all | |
 
 ## About "the book"
@@ -71,9 +80,12 @@ Do not worry if some symbols are new: Chapter 0 explains every one.
 2. **Day 2:** Ch. 4–10 (special devices): mostly definitions, symbols, curves and one or two formulas each. Make one flash-card per device.
 3. **Day 3:** Ch. 14–15 (rectifiers, filters): the numerical problems live here.
 4. **Day 4:** Ch. 16–18 (transistors): bias formulas first, then AC.
-5. **Last day:** Ch. 20 (formula sheet) and Ch. 21 (mock exam), timed.
+5. **Day 5:** Ch. 19–21 (hybrid-π, stability factors, Darlington): learn the derivation of $S$ and the conversion formulas.
+6. **Day 6:** Ch. 22–25 (FETs): Shockley's equation, the bias lines, then the ac formulas.
+7. **Day 7:** Ch. 26 (frequency response) and Ch. 27 (lab, viva answers).
+8. **Last day:** Ch. 28 (formula sheet) and Ch. 29 (mock exam, Parts A–D), timed.
 :::
 
 ::: flag Read once
-I compared every class solution with the slides and re-did the arithmetic. A handful of class numericals contain slips (for example the half-wave rectifier problem treats a 55 V rms secondary as a 110 V peak). Each is explained where it occurs and collected in Chapter 22. **In the exam follow the method your teacher used, but know why the clean answer differs.**
+I compared every class solution with the slides and re-did the arithmetic. A handful of class numericals contain slips (for example the half-wave rectifier problem treats a 55 V rms secondary as a 110 V peak). Each is explained where it occurs and collected in Chapter 30. **In the exam follow the method your teacher used, but know why the clean answer differs.**
 :::

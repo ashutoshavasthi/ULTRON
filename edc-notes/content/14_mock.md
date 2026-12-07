@@ -1,4 +1,4 @@
-# Chapter 21: Full mock exam with worked solutions
+# Chapter 29: Full mock exam with worked solutions
 
 ::: kid How to use this
 Set a timer for **90 minutes**. Answer everything on paper first. **Only then** open the solutions. Part A tests definitions (quick marks), Part B the numericals (where the class-style questions live), Part C the derivations and long answers. Each part has its questions in a purple box and its full step-by-step solutions in a separate green box below it.
@@ -243,5 +243,122 @@ See Chapter 8.
 * [1] Comment: $C_E$ raises the gain by a large factor.
 
 See §18.4.
+</details>
+:::
+
+## Part D: the second half of the course (Ch. 18–26)
+
+::: note How to use Part D
+These questions follow the later class notes (EDC 19-10-26 and the End Notes). Allow **45 minutes**. D1–D5 are 2 marks each, D6–D11 are 5 marks each.
+:::
+
+::: try Part D questions
+**D1.** Distinguish bias **stabilisation** from bias **compensation** (two points each).
+
+**D2.** Why does a FET not suffer thermal runaway?
+
+**D3.** Give two differences between a D-MOSFET and an E-MOSFET.
+
+**D4.** State Miller's theorem for the input capacitance and explain why it limits the bandwidth of a CE amplifier.
+
+**D5.** Up to what frequency is the hybrid-π model valid?
+
+**D6.** Divider bias: $V_{CC}=18$ V, $R_1=68$ kΩ, $R_2=12$ kΩ, $R_C=3.9$ kΩ, $R_E=1.2$ kΩ, $\beta=80$, $V_{BE}=0.7$ V. Find the stability factor $S$, $I_C$ and $V_{CE}$.
+
+**D7.** JFET self-bias: $V_{DD}=20$ V, $R_D=2.2$ kΩ, $R_S=680\ \Omega$, $R_G=1$ MΩ, $I_{DSS}=12$ mA, $V_P=-4$ V. Find $I_D$, $V_{GS}$, $V_{DS}$, then $g_m$ and $A_v$ with and without a bypass capacitor ($r_d=\infty$).
+
+**D8.** E-MOSFET divider bias: $V_{DD}=24$ V, $R_1=10$ MΩ, $R_2=6.8$ MΩ, $R_D=2.2$ kΩ, $R_S=750\ \Omega$, $V_T=3$ V, $k=0.3$ mA/V². Find $I_D$, $V_{GS}$, $V_{DS}$.
+
+**D9.** At $I_C=2$ mA a transistor has $h_{ie}=2.2$ kΩ, $h_{re}=2\times10^{-4}$, $h_{fe}=150$, $h_{oe}=25\ \mu$A/V and $f_T=250$ MHz. Find $g_m$, $r_{b'e}$, $r_{bb'}$, $r_{b'c}$, $r_{ce}$, $C_e$ and $f_\beta$ ($V_T=26$ mV).
+
+**D10.** A CE stage has mid-band $A_v=-120$, $C_{bc}=2$ pF, $C_{be}=15$ pF, $C_{W_i}=4$ pF and $R_{Th_i}=0.8$ kΩ. Find $C_i$ and $f_{H_i}$. The same stage has $R_E=1$ kΩ, $R_s'=1$ kΩ, $\beta=100$, $r_e=13\ \Omega$ and $C_E=47\ \mu$F. Find $f_{L_E}$.
+
+**D11.** Darlington emitter follower: $V_{CC}=12$ V, $R_B=1.5$ MΩ, $R_E=220\ \Omega$, $\beta_D=6000$, $V_{BE,D}=1.6$ V. Find $I_B$, $I_E$ and $V_E$.
+:::
+
+::: soln Part D solutions
+<details markdown="1"><summary>Solution D1</summary>
+
+Stabilisation uses negative feedback with resistors ($R_E$, collector-to-base $R_B$, divider) to keep $I_C$ fixed against $I_{CO}$, $V_{BE}$ and $\beta$ together, at the cost of ac gain unless bypassed. Compensation uses temperature-sensitive devices (diode, thermistor, sensistor) whose drift cancels one particular drift; no gain loss, but needs matched devices. See §20.6.
+</details>
+
+<details markdown="1"><summary>Solution D2</summary>
+
+Its current is carried by majority carriers whose mobility **falls** with temperature, so $I_D$ decreases as the device heats: the feedback is negative and runaway cannot start. There is also no minority-carrier leakage like $I_{CO}$ multiplied by β.
+</details>
+
+<details markdown="1"><summary>Solution D3</summary>
+
+D-MOSFET: built-in channel, conducts at $V_{GS}=0$ ($I_{DSS}$), works in depletion and enhancement modes, follows Shockley's equation. E-MOSFET: no channel at $V_{GS}=0$, needs $V_{GS}>V_T$, enhancement mode only, $I_D=k(V_{GS}-V_T)^2$.
+</details>
+
+<details markdown="1"><summary>Solution D4</summary>
+
+A capacitor $C_f$ between the input and output of an amplifier with gain $A_v$ appears at the input as $C_{M_i}=(1-A_v)C_f$. For a CE stage $A_v$ is large and negative, so the small $C_{bc}$ is multiplied by $1+|A_v|$ (often ×100), making a large input capacitance that lowers $f_{H_i}$.
+</details>
+
+<details markdown="1"><summary>Solution D5</summary>
+
+Up to about $f_T/3$: the condition $2\pi fW^2/6D_B\ll1$ becomes $f\ll3f_T$. See §19.6.
+</details>
+
+<details markdown="1"><summary>Solution D6</summary>
+
+**Step 1:** $R_{Th}=\dfrac{68\times12}{80}=10.2$ kΩ; $V_{Th}=18\times\dfrac{12}{80}=2.7$ V.
+**Step 2:** $S=\dfrac{81}{1+\dfrac{80\times1.2}{10.2+1.2}}=\dfrac{81}{9.42}=8.60$.
+**Step 3:** $I_B=\dfrac{2.7-0.7}{10.2+81\times1.2}=\dfrac{2}{107.4}=0.0186$ mA; $I_C=80\times0.0186=1.49$ mA; $I_E=1.51$ mA.
+**Step 4:** $V_{CE}=18-1.49\times3.9-1.51\times1.2=10.38$ V.
+
+**Answer:** $S=8.6$, $I_C=1.49$ mA, $V_{CE}=10.4$ V.
+</details>
+
+<details markdown="1"><summary>Solution D7</summary>
+
+**Step 1:** $I_D=12(1-0.17I_D)^2$ → $0.3468I_D^2-5.08I_D+12=0$ → $I_D=2.96$ mA (the other root, 11.7 mA, gives $V_{GS}<V_P$).
+**Step 2:** $V_{GS}=-0.68\times2.96=-2.01$ V; $V_{DS}=20-2.96(2.2+0.68)=11.47$ V.
+**Step 3:** $g_{m0}=\dfrac{2\times12}{4}=6$ mS; $g_m=6(1-\tfrac{2.01}{4})=2.98$ mS.
+**Step 4:** bypassed: $A_v=-2.98\times2.2=-6.56$; unbypassed: $A_v=-\dfrac{6.56}{1+2.98\times0.68}=-2.17$.
+
+**Answer:** 2.96 mA, −2.01 V, 11.5 V; $g_m=2.98$ mS; $A_v=-6.6$ (with $C_S$), $-2.2$ (without).
+</details>
+
+<details markdown="1"><summary>Solution D8</summary>
+
+**Step 1:** $V_G=24\times\dfrac{6.8}{16.8}=9.71$ V.
+**Step 2:** $V_{GS}=9.71-0.75I_D$; $I_D=0.3(6.71-0.75I_D)^2$ → $I_D=4.05$ mA (the other root, 19.8 mA, gives $V_{GS}<V_T$).
+**Step 3:** $V_{GS}=9.71-0.75\times4.05=6.68$ V.
+**Step 4:** $V_{DS}=24-4.05(2.2+0.75)=12.05$ V.
+
+**Answer:** $I_D=4.05$ mA, $V_{GS}=6.68$ V, $V_{DS}=12.0$ V.
+</details>
+
+<details markdown="1"><summary>Solution D9</summary>
+
+**Step 1:** $g_m=2/26=76.9$ mA/V.
+**Step 2:** $r_{b'e}=150/0.0769=1.95$ kΩ; $r_{bb'}=2200-1950=250\ \Omega$.
+**Step 3:** $r_{b'c}=1950/(2\times10^{-4})=9.75$ MΩ.
+**Step 4:** $r_{ce}=\dfrac{1}{25\ \mu-151/9.75\text{ M}}=\dfrac{1}{25\ \mu-15.5\ \mu}=105$ kΩ.
+**Step 5:** $C_e=\dfrac{0.0769}{2\pi\times250\text{ M}}=49$ pF; $f_\beta=250/150=1.67$ MHz.
+
+**Answer:** 76.9 mA/V, 1.95 kΩ, 250 Ω, 9.75 MΩ, 105 kΩ, 49 pF, 1.67 MHz.
+</details>
+
+<details markdown="1"><summary>Solution D10</summary>
+
+**Step 1:** $C_{M_i}=121\times2=242$ pF; $C_i=4+15+242=261$ pF.
+**Step 2:** $f_{H_i}=\dfrac{1}{2\pi\times800\times261\text{ p}}=762$ kHz.
+**Step 3:** $R_e=1000\parallel(1000/100+13)=1000\parallel23=22.5\ \Omega$.
+**Step 4:** $f_{L_E}=\dfrac{1}{2\pi\times22.5\times47\ \mu}=151$ Hz.
+
+**Answer:** $C_i=261$ pF, $f_{H_i}\approx762$ kHz, $f_{L_E}\approx151$ Hz.
+</details>
+
+<details markdown="1"><summary>Solution D11</summary>
+
+**Step 1:** $I_B=\dfrac{12-1.6}{1.5\text{ M}+6000\times220}=\dfrac{10.4}{2.82\text{ M}}=3.69\ \mu$A.
+**Step 2:** $I_E=6000\times3.69\ \mu=22.1$ mA.
+**Step 3:** $V_E=22.1\text{ m}\times220=4.87$ V.
+
+**Answer:** $I_B=3.69$ µA, $I_E=22.1$ mA, $V_E=4.87$ V.
 </details>
 :::

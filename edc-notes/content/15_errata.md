@@ -1,6 +1,6 @@
-# Chapter 22: Errata, source coverage and glossary
+# Chapter 30: Errata, source coverage and glossary
 
-## 22.1 Places where your material has a slip or two versions
+## 30.1 Places where your material has a slip or two versions
 
 Each item says what the source says, what is correct, and **what to write in the exam**.
 
@@ -25,14 +25,35 @@ Each item says what the source says, what is correct, and **what to write in the
 | 17 | Class p. 40–41 | “Self-bias circuit (emitter bias)” | The slides call this **emitter bias**; it is the same circuit | Name it either way |
 | 18 | Slide (Diff. Diodes) | “Output of LED ranges from 700 nm red, blue 400, infrared 830 nm” | Approximate; ranges in the table | Use the table |
 | 19 | Emitter-bias / divider sums | Current gain $A_i\approx\beta$ | Exactly $\beta R_B/(R_B+Z_b)$ (current divider); $\approx\beta$ if $R_B\gg Z_b$ | State the assumption |
+| 20 | 19-10-26 p. 4 | emitter-follower first attempt | crossed out and redone on p. 5 | Use p. 5 ($Z_o=R_E\parallel h_{ie}/h_{fe}$) |
+| 21 | 19-10-26 p. 7 | "$R_{E2}\parallel R_2$" in the collector-feedback gain | $R_{F2}\parallel R_C$ | §18.10 (5) |
+| 22 | 19-10-26 p. 8 | $r_{ce}=1/(h_{oe}-h_{fe}g_{b'c})$ | exact form has $(1+h_{fe})$; difference ≈2 % | Either is accepted; §19.5 |
+| 23 | Hybrid-π slides p. 25 | algebra gives $f\ll3f_T$, text says "up to $f_T/3$" | working rule $f_T/3$ | §19.6 |
+| 24 | Hybrid-π slides p. 11 vs p. 27 | $C_e$ "independent of $T$" vs "decreases with $T$" | decreases slightly ($C_e\propto g_m\propto1/T$) | §19.7 |
+| 25 | End Notes p. 2 | "min $S=(\beta+1)/(1-\beta)$" | minimum $S=1$ (at $\partial I_B/\partial I_C=-1$) | $1\le S\le\beta+1$ |
+| 26 | End Notes p. 3 | self-bias first gives $S=\beta+1$ | wrong first attempt; $S=\dfrac{\beta+1}{1+\beta R_E/(R_B+R_E)}$ | §20.3 |
+| 27 | End Notes p. 4 | $\partial I_C/\partial I_B=-R_C/(R_B+R_C)$ | it is $\partial I_B/\partial I_C$ | Final $S$ is right |
+| 28 | End Notes p. 6 | collector feedback, $I_B=0.8$ mA ⇒ $I_C=92$ mA on 9 V, 0.5 kΩ | impossible; with $I_B=0.08$ mA: $R_B=45.8$ kΩ, $S=51.7$ | Example 20.2 |
+| 29 | End Notes p. 5 | $V_{CE}=13.326$ V | 13.26 V (rounding) | Example 20.1 |
+| 30 | End Notes p. 11; FET DC slides p. 4 | Shockley's equation listed under E-MOSFET | E-MOSFET: only $I_D=k(V_{GS}-V_T)^2$ | §23.1 |
+| 31 | End Notes p. 12 | $I_D=5.6$ mA, $V_{DS}=4.8$ V | exact 5.625 mA, 4.75 V | Example 23.1 |
+| 32 | End Notes p. 21 | $V_o=RV_i/(R+X_C)$ | $RV_i/(R-jX_C)$, magnitude $/\sqrt{R^2+X_C^2}$ | §26.1 |
+| 33 | End Notes p. 21 | $f_{L_C}$ labelled "Output (High Frequency)" | low-frequency (coupling capacitor) | §26.2 |
+| 34 | FET Construction p. 27 | unit of $\mu$ "Siemens" | $\mu$ is dimensionless | §22.5 |
+| 35 | FET DC slides p. 29 | Q-point read 1.7 mA, −4.3 V | exact 1.77 mA, −4.24 V | Graph reading; Example 24.2 |
+| 36 | FET DC slides p. 38 | title "E-MOSFET Fixed Bias" | it is the feedback-bias Q-point | §24.7 |
+| 37 | Sedra Ex. 7.5 (Small-signal slides) | $A_v=-3.04$ | $-2.97$ without rounding $v_{be}=0.011v_i$ | Example 19.1 |
+| 38 | Lab manual p. 44 | FWR ripple factor 0.812 | 0.482 (0.812 is the efficiency) | §27.7 |
+| 39 | Lab manual p. 41 | "$V_m=2V_{rms}$, $V_{rms}$ = output ac voltage" | find $V_m=\sqrt2\times$ secondary rms | §27.7 |
+| 40 | CE lab sheet | "$R_B$ = max RPS voltage / collector current $I_E$" | divide by the base current $I_B$ | §27.6 |
 
-## 22.2 Source coverage checklist
+## 30.2 Source coverage checklist
 
 Every file you sent, and where its content lives in these notes.
 
 | File | Pages | Content | Chapter(s) |
 |---|---|---|---|
-| **EDC-25-09-26** (class notes) | 54 | the timeline | all (map in §22.3) |
+| **EDC-25-09-26** (class notes) | 54 | the timeline | all (map in §30.3) |
 | **EDC Unit-I First part** | 70 | syllabus; energy bands; PN formation; PN diode; ratings; diode equation; capacitances; Zener; tunnel | 1, 2, 3, 4, 13 |
 | **p-n Junction Diode** | 21 | intro, biasing, characteristics, equation, resistance, models, temperature, breakdown | 2, 3 |
 | **EDC Different Diodes** | 22 | LED, varactor, tunnel diode | 4, 5, 6 |
@@ -51,11 +72,21 @@ Every file you sent, and where its content lives in these notes.
 | **SCAN …122928063** | 3 | CE emitter-bias ac (unbypassed), numerical | 18 |
 | **SCAN …130133488** | 2 | emitter-follower ac analysis | 18 |
 | **SCAN …130213105** | 2 | collector DC-feedback ac analysis | 18 |
-| **Photo 1** | – | BC547 output-characteristic set-up (fixed 5 V base source) | 19 |
-| **Photo 2** | – | BC547 input/output characteristics test bench | 19 |
-| **Photo 3** | – | self-bias CE amplifier with bypass capacitor | 18, 19 |
+| **Photo 1** | – | BC547 output-characteristic set-up (fixed 5 V base source) | 27 |
+| **Photo 2** | – | BC547 input/output characteristics test bench | 27 |
+| **Photo 3** | – | self-bias CE amplifier with bypass capacitor | 18, 27 |
+| **EDC 19-10-26** (class notes) | 8 | every CE circuit with the $h$-model; hybrid-π (Giacoletto) and conversion formulas | 18 (§18.10), 19 |
+| **EDC Notes – End Notes** (class notes) | 24 | stability factors, 3 numericals, Darlington, FET/JFET, FET biasing, MOSFET, FET ac, frequency response, thermal runaway, compensation | 20–26 (map in §30.3) |
+| **BJT Small Signals Model** | – | linearisation, $g_m$, $r_\pi$, $r_e$, hybrid-π and T models, procedure, Sedra Ex. 7.5 | 19 |
+| **Hybrid-Pie-Model** | 27 | Giacoletto model, typical values, $C_e$/$C_c$, validity, parameter variation | 19, 26 |
+| **Transistor Biasing, Compensation & Thermal Stability** | 41 | biasing, stability factors, merits/demerits of each circuit, thermal resistance | 20 |
+| **FET Construction and Analysis** | 68 | JFET construction, operation, characteristics, parameters; MOSFETs; configurations | 22, 24, 25 |
+| **Fet-Dc-Biasing** + **FET Biasing (Boylestad pages, pptx)** | 42 | JFET fixed/self/divider; D-MOSFET; E-MOSFET feedback/divider; examples | 23, 24 |
+| **Mosfet_Final** | 25 | D- and E-MOSFET construction and operation, handling, CMOS inverter | 24 |
+| **BJT-CB and CE Configuration** (lab sheets) | – | aim, apparatus, design, formulas, procedure, inferences | 27 |
+| **Rectifier with and without Filter** (lab manual) | 10 | HWR/FWR with and without C, ripple, regulation, viva | 27 |
 
-## 22.3 Class notes, page by page
+## 30.3 Class notes, page by page
 
 | Page | Topic | Ch. |
 |---|---|---|
@@ -91,7 +122,33 @@ Every file you sent, and where its content lives in these notes.
 | 52 | follower $Z_i,Z_o,A_v$ | 18 |
 | 53–54 | hybrid model; fixed bias, self-bias | 18 |
 
-## 22.4 Glossary
+### EDC 19-10-26
+
+| Page | Topic | Ch. |
+|---|---|---|
+| 1 | fixed bias with the $h$-model | 18.10 |
+| 2–3 | self-bias with and without $C_E$ | 18.10 |
+| 3–4 | voltage-divider bias | 18.10 |
+| 4–5 | emitter follower | 18.10 |
+| 6–7 | collector dc feedback; Giacoletto model | 18.10, 19 |
+| 8 | hybrid-π parameters from $h$-parameters; $C_c$, $C_e$ | 19 |
+
+### EDC Notes – End Notes
+
+| Page | Topic | Ch. |
+|---|---|---|
+| 1–4 | stability factors $S$, $S'$, $S''$; fixed, self, divider, collector feedback | 20 |
+| 5–7 | numericals: divider, collector feedback, zener base | 20 |
+| 7–8 | Darlington pair (self, divider); current mirror heading | 21 |
+| 9–10 | FET features, types, n-JFET, Shockley, four points | 22 |
+| 11–14 | FET biasing: fixed (with example), self, divider | 23 |
+| 15 | JFET parameters $r_d$, $g_m$, $\mu$, $R_{DS}$, $P_D$ | 22 |
+| 16 | MOSFET, CS/CG/CD, CMOS (in ppt) | 24 |
+| 17–20 | FET ac model; CS fixed, self (bypassed/unbypassed), divider | 25 |
+| 21–23 | frequency response: low, Miller, high, $f_\beta$, $f_T$ | 26 |
+| 24 | thermal runaway; compensation | 20 |
+
+## 30.4 Glossary
 
 | Term | Meaning |
 |---|---|

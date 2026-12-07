@@ -57,6 +57,8 @@ The bias line is a **vertical** line at $V_{GS}=-V_{GG}$. $R_G$ is there to prot
 **Step 3:** $V_{DS}=16-5.625\times2=4.75$ V.
 
 **Answer:** $V_{GS}=-2$ V, $I_D=5.625$ mA, $V_{DS}=4.75$ V. (Class rounds $I_D$ to 5.6 mA and gets $V_{DS}=4.8$ V.)
+
+**Check the region:** saturation needs $V_{DS}\ge V_{GS}-V_P=-2+8=6$ V. Here $V_{DS}=4.75$ V is a little below, so strictly the JFET is just inside the ohmic region and Shockley's value is an estimate. Textbooks (and the class) ignore this; in a design you would reduce $R_D$.
 :::
 
 {{fig p_fet_bias_q|Graphical Q-points: fixed bias (vertical line at $-V_{GG}$), self-bias (line through the origin with slope $-1/R_S$), divider bias (line starting at $V_G$ on the $V_{GS}$ axis).|100}}
@@ -144,7 +146,7 @@ Increasing $R_S$ flattens the line: lower $I_D$, more negative $V_{GS}$ (slides 
 **Step 3:** $V_{GS}=3.50-4.27\times1.2=-1.62$ V.
 **Step 4:** $V_{DS}=18-4.27(2.2+1.2)=3.49$ V; $V_D=8.61$ V, $V_S=5.12$ V.
 
-**Answer:** $I_D=4.27$ mA, $V_{GS}=-1.62$ V, $V_{DS}\approx3.5$ V.
+**Answer:** $I_D=4.27$ mA, $V_{GS}=-1.62$ V, $V_{DS}\approx3.5$ V. **Check:** $V_{GS}-V_P=4.38$ V > $V_{DS}$, so this Q-point is at the edge of the ohmic region; the slide's design would work better with a smaller $R_D$.
 :::
 
 ## 23.5 Common-gate configuration <span class="tag">extra</span>
@@ -170,6 +172,8 @@ With the gate grounded and $R_S$ returned to $-V_{SS}$, the input loop gives $V_
 | Self | $V_{GS}=-I_DR_S$ | through origin, slope $-1/R_S$ | $V_{DD}-I_D(R_D+R_S)$ |
 | Divider | $V_{GS}=V_G-I_DR_S$ | from $(V_G,0)$ to $(0,V_G/R_S)$ | $V_{DD}-I_D(R_D+R_S)$ |
 | Common gate | $V_{GS}=V_{SS}-I_DR_S$ | as divider with $V_{SS}$ | $V_{DD}+V_{SS}-I_D(R_D+R_S)$ |
+
+**Always check saturation:** $V_{DS}\ge V_{GS}-V_P$ (JFET, D-MOSFET) or $V_{DS}\ge V_{GS}-V_T$ (E-MOSFET). Otherwise the device is in the ohmic region and the square law does not apply.
 
 ::: trap Picking the right root
 The quadratic always has two roots. Keep the one with $V_P\le V_{GS}\le0$ (n-JFET), equivalently $I_D\le I_{DSS}$. The other root lies on the "mirror" branch of the parabola that the real device does not have.
