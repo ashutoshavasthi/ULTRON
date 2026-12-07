@@ -143,6 +143,10 @@ $$\boxed{A_v=\frac{V_o}{V_i}=-\frac{r_o\parallel R_C}{r_e}}\ \xrightarrow{r_o\ge
 **What it means:** the amplifier makes the signal about 200 times larger and flips it upside-down; its input resistance is low (540 Ω), so it loads the source noticeably.
 :::
 
+::: watch
+@yt 1YCSoDQSBiU | re Model (Fixed-Bias Configuration) / Part 3 | Neso Academy | English | length not checked | video 25 of 43, for §18.3 CE fixed-bias configuration
+:::
+
 ## 18.4 CE self-bias (emitter-bias) configuration
 
 Class p. 48 draws the circuit and asks two cases.
@@ -443,6 +447,10 @@ The last line on p. 7 reads $A_v\approx-h_{fe}(R_{E2}\parallel R_2)/h_{ie}$. It 
 **Step 3:** $A_v=-\dfrac{140\times2.72}{1.5}=-254$ (ignoring $h_{oe}$: $-\dfrac{140\times2.87}{1.5}=-268$).
 
 **Answer:** $Z_i=1.48$ kΩ; $Z_o=2.72$ kΩ; $A_v\approx-254$.
+:::
+
+::: watch
+@yt DgJIvWnYHhA | 8. Approximate Analysis of CE Amplifier using h-parameter in Hindi by Dinesh Arya | Tech Gurukul | Hindi | length not checked | video 26 of 43, for §18.10 Every CE circuit with the h-parameter model (class notes 19-10-26)
 :::
 
 ## 18.11 Summary of amplifier behaviour

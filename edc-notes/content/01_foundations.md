@@ -105,12 +105,20 @@ An N-type bar has many free electrons but also exactly as many **fixed positive 
 **What it means:** doping is extremely powerful. A tiny pinch of impurity changes conductivity by a factor of a million.
 :::
 
+::: watch
+@yt 5WO24bCO9uo | Intrinsic vs Extrinsic Semiconductors // N type vs P type Semiconductor // PHYSICS // in हिन्दी | Gautam Varde | Hindi | length not checked | video 1 of 43, for §1.3 Intrinsic and extrinsic semiconductors
+:::
+
 ## 1.4 Two ways charge moves: drift and diffusion (preview)
 
 * **Drift:** an electric field pushes carriers. Current density $J=\sigma E$.
 * **Diffusion:** carriers spread from where they are crowded to where they are scarce, even with no field.
 
 Chapter 12 covers both properly. The diode works because these two currents fight each other and cancel.
+
+::: watch
+@yt GMH5rYbMkgs | Drift and Diffusion Current (Semiconductors) PHYSICS (BTech 1st year)(in हिन्दी) | Gautam Varde | Hindi | length not checked | video 2 of 43, for §1.4 Two ways charge moves: drift and diffusion (preview)
+:::
 
 ## 1.5 A first look at the PN diode
 

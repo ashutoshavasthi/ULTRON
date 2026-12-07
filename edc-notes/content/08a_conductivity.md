@@ -142,6 +142,10 @@ Treating $N_c/N_D$ as constant is an idealisation (in reality $N_c\propto T^{3/2
 **Check by shortcut:** the shift is $kT\ln4=0.025\times1.386=0.0347$ eV, and $0.2-0.0347=0.165$ ✓. **Meaning:** more donors push $E_F$ upward, closer to the conduction band.
 :::
 
+::: watch
+@yt 3yPJ3X-rgnY | Lecture: 20 Fermi level in intrinsic and extrinsic semiconductors in hindi / /  Fermi  Energy. | Quick Learn | Hindi | length not checked | video 15 of 43, for §11.4 Fermi level in a doped semiconductor
+:::
+
 ## 11.5 Mass-action law and charge densities
 
 $$\boxed{n\,p=n_i^2}$$
@@ -182,6 +186,10 @@ The bracket: $3.75\times10^{13}+3.33\times10^{12}=4.08\times10^{13}$. So $\sigma
 ::: flag What this does and does not do
 The class calculation gives the **thermal-equilibrium** hole density $p_{n0}=n_i^2/N_D$ in the N-region. Under forward bias $V$, the value at the depletion edge is larger: $p_{n0}\,e^{V/V_T}$ (the "law of the junction"). The class stopped at $p_{n0}$; write it as taught. (Because $N_D$ here is close to $n_i$, the approximation $n\approx N_D$ is also rough.)
 :::
+:::
+
+::: watch
+@yt 4a6LIOHnmKU | Law of Mass Action in Hindi - Analog Electronics / Tech Gurukul | Tech Gurukul | Hindi | length not checked | video 16 of 43, for §11.5 Mass-action law and charge densities
 :::
 
 ## 11.6 Variation with temperature

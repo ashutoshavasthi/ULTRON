@@ -81,6 +81,10 @@ Forward bias = **positive to anode (P)**. Reverse bias = **positive to cathode (
 The slides say **0.7 V / 0.3 V** (the knee on the V–I curve) and, in the capacitance formula, a barrier voltage $V_B$ of **0.6 V (Si) / 0.2 V (Ge)**. They are related but not identical: the knee is where current becomes noticeable; the built-in potential $V_0$ (Chapter 13) is the barrier at equilibrium. For circuit problems use **0.7 V / 0.3 V** unless the question gives another value.
 :::
 
+::: watch
+@yt FgpCNPVpJHo | Forward Biased PN Junction Diode with VI Characteristic Curve in Hindi | Easy Engineering Classes | Hindi | length not checked | video 3 of 43, for §2.3 The V–I characteristic
+:::
+
 ## 2.4 The diode current equation
 
 $$I_D=I_0\left(e^{V_D/\eta V_T}-1\right),\qquad V_T=\frac{T}{11600}$$
@@ -156,6 +160,10 @@ Picture a hill (the barrier). Carriers get over it only if they have enough ener
 **Answer:** **25.9 mV** at 27 °C, **34.5 mV** at 127 °C.
 
 **Trap:** using 27 and 127 directly in $T/11600$ (forgetting kelvin) gives a wrong answer 10 times too small.
+:::
+
+::: watch
+@yt O7DBedSN0TA | Solved Numerical Problems on Diode Current Equation in Hindi | Easy Engineering Classes | Hindi | length not checked | video 4 of 43, for §2.4 The diode current equation
 :::
 
 ## 2.5 Effect of temperature
@@ -321,6 +329,10 @@ At low reverse voltages the Zener mechanism is more important; at higher voltage
 
 ::: kid Two ways to break a wall
 *Avalanche* is a snowball rolling downhill, gathering more snow as it goes. *Zener* is a very thin wall that simply tears when pulled hard. Thin wall → Zener. Long slope → avalanche.
+:::
+
+::: watch
+@yt vSlU5FxStcU | Avalanche Breakdown & Zener Breakdown Effect in Hindi / Difference b/w Avalanche & Zener Breakdown | Quick Learn | Hindi | length not checked | video 5 of 43, for §2.10 Breakdown
 :::
 
 ## 2.11 Applications listed in your slides

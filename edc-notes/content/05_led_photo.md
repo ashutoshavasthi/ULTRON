@@ -37,6 +37,10 @@ $$E\ (\text{eV})\approx\frac{1240}{\lambda\ (\text{nm})}\qquad\text{and the forw
 The slide says LEDs use "phosphorus and arsenic instead of germanium and silicon because Si and Ge do not emit energy in the form of heat". The correct statement is: LEDs are built from **compound semiconductors** (GaAs, GaAsP, GaP, AlGaAs, InGaN…) because in **Si and Ge the recombination energy is released mainly as heat, not light**. Write it that way in the exam.
 :::
 
+::: watch
+@yt tPFI2_PdCYA | 🔴 LIGHT EMITTING DIODE or LED - Working Principle explained in HINDI | EduPoint | Hindi | length not checked | video 9 of 43, for §6.1 Principle
+:::
+
 ## 6.2 Colours, wavelengths and materials (your slide)
 
 {{fig p_led_colors|Visible spectrum with the LED colour ranges of the slide.|95}}
@@ -186,6 +190,10 @@ Three ways to use it (from the slide):
 * In the dark only a small **dark (reverse leakage) current** flows.
 
 {{fig p_photodiode_iv|Photodiode characteristics: reverse current rises with light level; with no bias the device becomes a voltage source (solar-cell mode).|72}}
+
+::: watch
+@yt NbUs124fVdQ | Photodiode in Hindi / Types construction working / Photoconductive cell and Photovoltaic cell | Electronics for You | Hindi | length not checked | video 10 of 43, for §7.2 Operation
+:::
 
 ## 7.3 Construction (from the slide)
 

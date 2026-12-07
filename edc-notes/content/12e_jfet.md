@@ -74,6 +74,10 @@ The gate–channel junction is **always reverse-biased** ($V_{GS}\le0$ for n-cha
 
 At very large $V_{DS}$ the gate–drain junction breaks down and $I_D$ rises sharply (**breakdown region**: avoid).
 
+::: watch
+@yt TEtq3PLRXAA | Lec-64  Construction and Working of JFET & Output Characteristics / EDC / R K Classes / Hindi / | R K Classes | Hindi | length not checked | video 31 of 43, for §22.3 Operation (slides pp. 7–12)
+:::
+
 ## 22.4 Characteristics and Shockley's equation (class p. 10)
 
 {{fig p_jfet_char|Characteristics of an n-JFET with $I_{DSS}=12$ mA, $V_P=-5$ V. Left: transfer curve $I_D$ vs $V_{GS}$. Right: drain curves for $V_{GS}=0$ to $-4$ V, with the ohmic region, the pinch-off locus and the saturation region.|100}}
@@ -125,6 +129,10 @@ Join the four points with a smooth curve: this is all you need for graphical bia
 
 ::: trap Signs of $V_P$ and $V_{GS}$
 For an **n-channel** JFET $V_P$ is **negative** and $V_{GS}$ ranges from $V_P$ to 0; $V_{GS}/V_P$ is then positive and between 0 and 1. For a p-channel JFET both are positive. Never use $V_{GS}>0$ on an n-JFET: the gate junction would be forward-biased and draw current.
+:::
+
+::: watch
+@yt 8cZBBh6f4lw | Transfer characteristics of jfet in hindi and english / n channel jfet transfer curve  graph part -4 | vks physics academy | Hindi | length not checked | video 32 of 43, for §22.4 Characteristics and Shockley's equation (class p. 10)
 :::
 
 ## 22.5 JFET parameters (class p. 15)

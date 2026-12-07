@@ -79,6 +79,10 @@ The load is connected in series with the anode, and the **anode is kept positive
 
 <span class="tag">extra</span> **Latching current** $I_L$ is the minimum anode current needed to keep the SCR on right after the gate pulse is removed; **holding current** $I_H$ is the minimum to stay on afterwards. To turn an SCR off, reduce its anode current below $I_H$ or reverse the anode voltage briefly (in ac circuits this happens automatically every negative half-cycle).
 
+::: watch
+@yt CjXng9WbYOw | Lecture 3 SCR (Thyristor) Mode of Operations, Working, V-I Characteristics In Hindi. | Quick Learn | Hindi | length not checked | video 11 of 43, for §8.5 V–I characteristic and the three states
+:::
+
 ## 8.6 Power control by firing angle <span class="tag">extra</span>
 
 {{fig p_phase|Top: an SCR fires at $\alpha=60^\circ$ in each positive half-cycle. Bottom: a TRIAC does it in both half-cycles.|85}}
@@ -252,6 +256,10 @@ The slide's sentence about the sensitivity of modes 2 and 3 is muddled. The stan
 * **Disadvantages** (class notes p. 6): **not as reliable as an SCR**; **$dv/dt$ rating lower than an SCR**; lower ratings available; take care with the trigger circuit since it can be triggered in either direction.
 * **Uses:** control circuits, high-power lamp switching, AC power control.
 
+::: watch
+@yt OOyyC7e7x7Y | Lecture 11 TRIAC mode of operations and V-I characteristics HINDI | Quick Learn | Hindi | length not checked | video 12 of 43, for §9.1 TRIAC
+:::
+
 ## 9.2 DIAC
 
 * DIAC = **Di**ode for **A**lternating **C**urrent: a **bidirectional semiconductor switch** turned on in either direction when the voltage exceeds its **breakdown (breakover) voltage**. It belongs to the thyristor family and is mainly used to **trigger TRIACs and other thyristors**. Class: "Same as TRIAC but **no gate terminal**; working principle similar to a transistor."
@@ -272,6 +280,10 @@ The slide's sentence about the sensitivity of modes 2 and 3 is muddled. The stan
 
 ::: kid The dimmer trick
 In a lamp dimmer a resistor–capacitor pair charges as the AC wave rises. When the capacitor voltage reaches the DIAC's breakover voltage (about 30 V), the DIAC suddenly conducts and dumps a pulse into the TRIAC's gate, firing it. A bigger resistor makes the capacitor charge more slowly, so the TRIAC fires **later** in each half-cycle and the lamp receives **less power**: it dims.
+:::
+
+::: watch
+@yt mZJSm4-_wSU | 🔴 DIAC in Hindi / Diac Construction and Working // in Hindi for M.Sc. | True Point | Hindi | length not checked | video 13 of 43, for §9.2 DIAC
 :::
 
 ## 9.3 Comparison

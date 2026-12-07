@@ -83,6 +83,10 @@ $$\boxed{f_L=\max\left[f_{L_S},\ f_{L_C},\ f_{L_E}\right]}$$
 The line for $f_{L_C}$ is labelled "Output → (High Frequency)". $C_C$ is a coupling capacitor and belongs to the **low**-frequency response, like $C_s$ on the line above it.
 :::
 
+::: watch
+@yt 0U8_zKX5yYE | BJT Common-Emitter Amplifier 📶 Low-Frequency Response 🎯 Coupling & Bypass Capacitors 👉 SCTC Method | CAN Education | English | length not checked | video 40 of 43, for §26.2 Low-frequency response of the BJT amplifier (class pp. 21–22)
+:::
+
 ## 26.3 Miller effect (class p. 22)
 
 {{fig c_miller|Miller's theorem: a feedback capacitor $C_f$ across an inverting amplifier of gain $A_v$ is equivalent to $C_{M_i}=(1-A_v)C_f$ at the input and $C_{M_o}=(1-1/A_v)C_f$ at the output.|90}}
@@ -92,6 +96,10 @@ The current through $C_f$ is $I=\dfrac{V_i-V_o}{X_{C_f}}=\dfrac{V_i(1-A_v)}{X_{C
 $$\boxed{C_{M_i}=(1-A_v)C_f},\qquad\boxed{C_{M_o}=\left(1-\frac1{A_v}\right)C_f}.$$
 
 For an inverting amplifier $A_v$ is negative and large: with $A_v=-90$, $C_{M_i}=91C_f$, while $C_{M_o}\approx C_f$. This is why the tiny $C_{bc}$ (a few pF) dominates the high-frequency response of a CE stage.
+
+::: watch
+@yt TiuXi-oy6Mo | Lecture 23 Miller effect & Miller Capacitance | Sumita Gupta | language not checked | length not checked | video 41 of 43, for §26.3 Miller effect (class p. 22)
+:::
 
 ## 26.4 High-frequency response (class p. 22)
 
@@ -106,6 +114,10 @@ $$f_{H_i}=\frac{1}{2\pi R_{Th_i}C_i},\quad R_{Th_i}=R_s\parallel R_1\parallel R_
 $$\boxed{f_H=\min\left[f_{H_i},\ f_{H_o}\right]}$$
 
 (the lowest corner dominates), and the bandwidth is $\text{BW}=f_H-f_L\approx f_H$.
+
+::: watch
+@yt WVq76HDhTw0 | Lec-88 Introduction to High Frequency Analysis of BJT Amplifier / A E / R K Classes / Hindi / | R K Classes | Hindi | length not checked | video 42 of 43, for §26.4 High-frequency response (class p. 22)
+:::
 
 ## 26.5 Variation of $h_{fe}$ with frequency (class p. 23)
 

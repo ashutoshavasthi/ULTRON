@@ -18,7 +18,7 @@ BOX_LABEL = {
     "kid": "Explain it like I’m 10", "formula": "Formula box", "ex": "Worked example", "trap": "Exam trap",
     "try": "Try it yourself", "note": "Note", "class": "In your class notes", "flag": "Heads-up: check this",
     "remember": "Remember", "words": "Words and symbols you need", "soln": "Answers and full solutions",
-    "watch": "Watch: short videos on this topic",
+    "watch": "Watch: video for this topic",
 }
 BOX_ICON = {"kid": "🧒", "formula": "∑", "ex": "✎", "trap": "⚠", "try": "?", "note": "i", "class": "📓", "flag": "⚑", "remember": "★", "words": "Aa", "soln": "✔", "watch": "▶"}
 
@@ -174,7 +174,7 @@ def videos(raw, keep, store):
     raw = "\n".join(out)
     if rows:
         tab = ["## 30.5 Video index", "",
-               f"All {len(rows)} videos in these notes, in course order. Every link was checked to exist; they need an internet connection (the rest of this file works offline).", "",
+               f"All {len(rows)} videos in these notes, in course order. Every link was checked to exist, and the title and channel shown are exactly what YouTube reports. Video lengths could not be checked automatically, so each card says ‘length not checked’; there is one per topic (Hindi first), 43 in all, chosen so every chapter is covered in about 10 hours; see the 10-hour plan on the start page. They need an internet connection (the rest of this file works offline).", "",
                "| Chapter | Section | Video | Channel | Language | Length |", "|---|---|---|---|---|---|"]
         for chap_, sec_, vid, title, ch, lang, length in rows:
             cshort = re.sub(r"^Chapter (\w+):.*", r"\1", chap_)

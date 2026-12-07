@@ -158,6 +158,10 @@ $$\boxed{T=R_EC_E\ln\frac{1}{1-\eta}=2.303\,R_EC_E\log_{10}\frac{1}{1-\eta}},\qq
 **Answer:** $V_P=7.2$ V, $T=431\ \mu$s, $f=2.32$ kHz; it oscillates.
 :::
 
+::: watch
+@yt CvFehghip7I | 🔴 UJT as Relaxation Oscillator - Time Period and Frequency // in Hindi | True Point | Hindi | length not checked | video 14 of 43, for §10.5 UJT as a relaxation oscillator
+:::
+
 ## 10.6 Applications
 
 Trigger device for **SCRs and TRIACs**; non-sinusoidal (relaxation) oscillators; sawtooth generators; phase control; timing circuits.

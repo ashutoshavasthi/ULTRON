@@ -61,6 +61,10 @@ The minus sign is a **180° phase shift**, as in the CE amplifier. The class als
 **Answer:** $Z_i=1$ MΩ, $Z_o=1.85$ kΩ, $A_v=-3.47$. **Meaning:** FET gains are modest (a BJT at 5 mA would have $g_m\approx200$ mA/V), but the input impedance is enormous.
 :::
 
+::: watch
+@yt Sp2HC47Amgc | JFET Amplifiers - 02 Common Source Amp Configurations | ElectronX Lab | English | length not checked | video 38 of 43, for §25.2 Common-source fixed bias (class p. 18)
+:::
+
 ## 25.3 Common-source self-bias (class p. 19)
 
 ### Bypassed $R_S$
@@ -128,6 +132,10 @@ $$A_v=\frac{g_m(r_d\parallel R_S)}{1+g_m(r_d\parallel R_S)}\ (<1,\ \text{in phas
 **Step 3:** $1/g_m=455\ \Omega$; $Z_o=2085\parallel455=373\ \Omega$.
 
 **Answer:** $A_v=0.82$, $Z_i=1$ MΩ, $Z_o=373\ \Omega$: a buffer, like the emitter follower.
+:::
+
+::: watch
+@yt dTjFiXTwgRo | JFET Amplifiers - 03 Common Drain Amp Configuration | ElectronX Lab | English | length not checked | video 39 of 43, for §25.5 Source follower (common drain) extra
 :::
 
 ## 25.6 Common gate <span class="tag">extra</span>

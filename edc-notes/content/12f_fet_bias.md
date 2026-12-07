@@ -179,6 +179,10 @@ With the gate grounded and $R_S$ returned to $-V_{SS}$, the input loop gives $V_
 The quadratic always has two roots. Keep the one with $V_P\le V_{GS}\le0$ (n-JFET), equivalently $I_D\le I_{DSS}$. The other root lies on the "mirror" branch of the parabola that the real device does not have.
 :::
 
+::: watch
+@yt ccyl1KVKy6E | Numericals on JFET DC Biasing / Fixed Bias JFET / Self Bias JFET/ Voltage Divider Bias JFET | Hari Mohan Rai | Hindi | length not checked | video 33 of 43, for §23.6 Summary
+:::
+
 ## 23.7 Practice
 
 ::: try Questions for Chapter 23

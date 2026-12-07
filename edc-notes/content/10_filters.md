@@ -132,6 +132,10 @@ $$\boxed{\gamma=\frac{1}{4\sqrt3\,fCR_L}}\ \text{(full-wave)}\qquad f=50\text{ H
 **Second part:** full-wave rectifier, $C=470\ \mu$F, $I_{dc}=100$ mA, $V_m=20$ V. Then $V_{dc}\approx V_m-\dfrac{I_{dc}}{4fC}=20-\dfrac{0.1}{4\times50\times470\times10^{-6}}=20-\dfrac{0.1}{0.094}=20-1.06=\mathbf{18.9\ V}$.
 :::
 
+::: watch
+@yt cMFYpnAG6HY | RECTIFIER with CAPACITOR FILTER // Semiconductor - 13 // in HINDI | EduPoint | Hindi | length not checked | video 20 of 43, for §15.4 Shunt capacitor filter (C filter)
+:::
+
 ## 15.5 L-section (choke-input, LC) filter
 
 {{fig c_filter_lc|L-section filter: series choke, then shunt capacitor.|85}}
@@ -184,6 +188,10 @@ $$V_{dc}=V_m-\frac{I_{dc}}{4fC_1}-I_{dc}(R_S+R_f+R_{choke}).$$
 **Step 4: formula.** $\gamma=\dfrac{\sqrt2\,X_{C1}X_{C2}}{R_L(X_L+X_{C2})}=\dfrac{1.4142\times15.9\times15.9}{1000\times(3141.6+15.9)}=\dfrac{357.5}{3.1575\times10^{6}}=1.13\times10^{-4}$.
 
 **Answer:** $\gamma=1.13\times10^{-4}$ (0.011 %): nearly pure dc.
+:::
+
+::: watch
+@yt Ek9ocSmRCDA | pi section filter in hindi / capacitor input lc filter in hindi / pi section filter ripple factor | vks physics academy | Hindi | length not checked | video 21 of 43, for §15.6 Capacitor-input (π-section, CLC) filter
 :::
 
 ## 15.7 Comparison

@@ -84,6 +84,10 @@ Roll a ball at a hill. Normally it needs enough energy to go **over** the hill. 
 * **Junction capacitance $C$:** diffusion capacitance plus applied voltage; **0.35–100 pF**.
 * **Negative resistance $-R_n$** in parallel with $C$.
 
+::: watch
+@yt q7ZLGYGu8ng | Lec-42 Tunnel Diode- Symbol, Working, Equivalent Circuit, Characteristics, Application/EDC / Hindi / | R K Classes | Hindi | length not checked | video 7 of 43, for §4.4 Equivalent circuit
+:::
+
 ## 4.5 Applications, advantages, disadvantages
 
 * **Applications:** ultra-high-speed switching (nanoseconds to picoseconds; tunnelling is essentially at the speed of light); logic memory storage; microwave oscillator at about **10 GHz**; relaxation oscillators (negative resistance); satellite communication equipment.
@@ -171,6 +175,10 @@ $$C=\frac{\varepsilon A}{d}$$
 * Relation from Chapter 2: $C_T=K/(V_B+V_R)^n$.
 * Made with an **abrupt doping profile** (class notes). Gallium arsenide varactors reach very high frequency (up to almost 1000 GHz according to the slide).
 * Equivalent circuit: a variable capacitor $C_T$ in series with a small resistance $R_S$.
+
+::: watch
+@yt UEETkaFEyRM | Lec 38 Varactor Diode-Symbol, Working, Characteristics,Equivalent Circuit,  Applications / EDC / | R K Classes | Hindi | length not checked | video 8 of 43, for §5.2 Operation
+:::
 
 ## 5.3 Applications
 

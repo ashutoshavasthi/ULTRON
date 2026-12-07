@@ -142,6 +142,10 @@ $$r_i=\frac{\Delta V_{BE}}{\Delta I_B},\qquad h_{oe}=\frac{\Delta I_C}{\Delta V_
 8. CE gives both current and voltage gain (largest power gain), with a 180° phase shift: the most used configuration.
 :::
 
+::: watch
+@yt EjUTM4IEy0U | Lec-59 Input & Output Characteristics of common Emitter Configuration / EDC / R K Classes / Hindi / | R K Classes | Hindi | length not checked | video 43 of 43, for §27.6 Lab sheet: BJT in common-emitter configuration
+:::
+
 ## 27.7 Rectifiers with and without filter (Lab manual, experiments 3 and 4)
 
 **Aim:** to examine the input and output waveforms of half-wave and full-wave rectifiers, with and without a capacitor filter, and to find the ripple factor and load regulation.

@@ -132,6 +132,10 @@ The **Q-point** is where the load line crosses the characteristic of the chosen 
 If the calculated $I_C=\beta I_B$ is bigger than $I_{C,sat}$, the transistor is saturated and $I_C\approx I_{C,sat}$, $V_{CE}\approx0$.
 :::
 
+::: watch
+@yt tNrRcR4-XhM | Dc load line and operating point of transistor hindi | Learning Electronics | Hindi | length not checked | video 22 of 43, for §16.5 DC load line
+:::
+
 ## 16.6 Frequency response (class note, p. 40)
 
 Class note: "Frequency response → characteristics between frequency and gain." A CE amplifier's gain is **flat (the mid-band gain)** over a range and falls at low frequencies (because of the **coupling and bypass capacitors**) and at high frequencies (because of the transistor's **internal capacitances**).
@@ -256,6 +260,10 @@ Node voltages: $V_E=0$, $V_B=V_{BE}$, $V_C=V_{CE}$; $V_{BC}=V_B-V_C$.
 $I_B$ is fixed by $R_B$, but $I_C=\beta I_B$ follows $\beta$, which varies between transistors and with temperature. In the example above, if $\beta$ doubles from 50 to 100: $I_B$ is unchanged, $I_C$ goes from 2.35 to **4.71 mA**, and $V_{CE}=12-4.71\times2.2=\mathbf{1.64\ V}$ (nearly saturated). The Q-point is unstable.
 :::
 
+::: watch
+@yt rOg_9yID6yU | 5. Numerical on Fixed Bias Circuit / Transistor Biasing in Hindi / Tech Gurukul by Dinesh Arya | Tech Gurukul | Hindi | length not checked | video 23 of 43, for §17.1 Fixed-bias circuit
+:::
+
 ## 17.2 Emitter-bias (self-bias) circuit
 
 *Your class notes call it the **self-bias circuit (emitter bias)**.*
@@ -355,6 +363,10 @@ $\beta$ does not appear, so $I_C$ hardly depends on it. **Saturation:** $I_{C,sa
 **Answer:** approximate $I_C\approx1.40$ mA, $V_{CE}\approx12.6$ V; exact $1.34$ mA and $12.9$ V: close ✓.
 
 **Stability:** if $\beta$ doubles to 200, $I_B=2.81/(8.25+201\times2)\ \text{k}=2.81/410.25\ \text{k}=6.85\ \mu$A and $I_C=200\times6.85\ \mu\text{A}=1.37$ mA: only **+2.5 %** (fixed bias would double). That is why divider bias is preferred.
+:::
+
+::: watch
+@yt Zlq-hzwDsC4 | 14. Voltage Divider / Potential Divider Biasing Method / Very Important / Easy Explanation in Hindi | Tech Gurukul | Hindi | length not checked | video 24 of 43, for §17.3 Voltage-divider bias
 :::
 
 ## 17.4 Collector-feedback bias

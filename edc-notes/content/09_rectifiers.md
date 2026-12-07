@@ -84,6 +84,10 @@ Exactly $4/\pi^2=0.4053$ (40.5 %). Your slides round it to **40.6 %**; the class
 3. **Low transformer utilisation factor.**
 4. **dc saturation of the transformer core** (magnetising current, hysteresis loss, harmonics).
 
+::: watch
+@yt D5SYDRDviIw | Mathematical Analysis of Half Wave Rectifier ( Rectifier Efficiency, Ripple Factor) // in Hindi | True Point | Hindi | length not checked | video 18 of 43, for §14.2 Half-wave rectifier (HWR)
+:::
+
 ## 14.3 Centre-tap full-wave rectifier
 
 {{fig c_ct_fwr|Centre-tap full-wave rectifier: two diodes and a centre-tapped transformer. Each diode conducts in alternate half-cycles and both send current the same way through $R_L$.|78}}
@@ -123,6 +127,10 @@ The analysis is the same as the centre-tap one, with three differences:
 * $\boxed{PIV=V_{Smax}}$: the two conducting diodes short the source across the two OFF diodes, which therefore see only $V_{Smax}$.
 
 The output waveform is the same as for the centre-tap circuit (see the figure in §14.1).
+
+::: watch
+@yt 6O0tjpBAAEQ | Bridge Rectifier Working in Hindi (ब्रिज रेक्टिफायर कैसे कार्य करता है) | Sourabh Sharma Hindi Channel | Hindi | length not checked | video 19 of 43, for §14.4 Full-wave bridge rectifier
+:::
 
 ## 14.5 Comparison
 

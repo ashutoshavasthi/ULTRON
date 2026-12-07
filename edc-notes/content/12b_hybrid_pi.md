@@ -118,6 +118,10 @@ Use the **hybrid-π** model when the emitter is grounded (CE). Use the **T** mod
 $r_{b'c}$ (MΩ) is so large it is normally **ignored**, and $r_{ce}$ is often ignored if the load is much smaller. $C_c$ is small but is **multiplied** by the amplifier gain (Miller effect, Chapter 26), so it dominates the high-frequency response.
 :::
 
+::: watch
+@yt iTIQ93dogFE | Lec-80 Introduction to Hybrid-π Model of BJT with Parameters / A E  / R K Classes / Hindi / | R K Classes | Hindi | length not checked | video 27 of 43, for §19.4 The high-frequency hybrid-π (Giacoletto) model
+:::
+
 ## 19.5 Getting the hybrid-π parameters from the $h$-parameters
 
 *Class notes 19-10-26, p. 8.* The low-frequency $h$-parameters are measured, and the hybrid-π elements are calculated from them.

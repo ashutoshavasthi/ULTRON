@@ -114,6 +114,10 @@ $$I_S=\frac{V_{in}-V_Z}{R_S},\qquad I_L=\frac{V_Z}{R_L},\qquad I_Z=I_S-I_L$$
 * Forgetting that with the load **removed** the whole $I_S$ flows through the Zener: check $V_ZI_S\le P_{ZM}$.
 :::
 
+::: watch
+@yt RkVx2i_i6Go | Zener diode as shunt regulator Numericals /  Electronics Engineering by Raj Kumar Thenua [Hindi] | Learn By Watch Electronics | Hindi | length not checked | video 6 of 43, for §3.5 The Zener voltage regulator
+:::
+
 ## 3.6 Applications (from the slides)
 
 1. Voltage regulator. 2. Fixed reference voltage in transistor biasing circuits. 3. Peak clippers in wave-shaping circuits. 4. Meter protection against accidental over-voltage.

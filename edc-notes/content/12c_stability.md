@@ -118,6 +118,10 @@ $$S'=\frac{\partial I_C}{\partial V_{BE}}=\frac{-\beta}{R_{Th}+(\beta+1)R_E},\qq
 
 $S'$ is negative: $V_{BE}$ *falls* with temperature, so $\Delta I_C=S'\Delta V_{BE}$ is positive. For fixed bias $S'=-\beta/R_B$.
 
+::: watch
+@yt SEPCrdizWlU | 16. Stability Factor for Voltage Divider Biasing Method / Biasing Circuits in Hindi by Dinesh Arya | Tech Gurukul | Hindi | length not checked | video 28 of 43, for §20.3 S for each bias circuit (class pp. 2–4)
+:::
+
 ## 20.4 Worked problems from the class
 
 ::: ex Example 20.1: Divider bias: $S$, $I_C$, $V_{CE}$ (End Notes p. 5)
@@ -206,6 +210,10 @@ $$\boxed{V_{CE}<\frac{V_{CC}}{2}\ \Rightarrow\ \text{self-protecting against the
 **Step 2:** $P_{D,\max}=\dfrac{150-25}{5}=25$ W.
 
 **Answer:** 25 W. Without the heat sink ($\theta_{sa}$ of the bare case, say 40 °C/W) the same transistor could handle only $125/41.5\approx3$ W.
+:::
+
+::: watch
+@yt WkQlKNfb6Sc | Lec-55 Introduction to Thermal Runaway of Transistor / A E / R K Classes / Hindi / | R K Classes | Hindi | length not checked | video 29 of 43, for §20.5 Thermal runaway and thermal stability (class p. 24)
 :::
 
 ## 20.6 Bias compensation (class p. 24; slides)

@@ -86,6 +86,27 @@ Do not worry if some symbols are new: Chapter 0 explains every one.
 8. **Last day:** Ch. 28 (formula sheet) and Ch. 29 (mock exam, Parts A–D), timed.
 :::
 
+## The 10-hour full-course plan (43 videos)
+
+::: remember Only 10 hours, but every topic? Do exactly this
+**Full coverage:** every chapter from 1 to 27 has at least one ▶ video in a **Watch** box at the end of its section, and the notes cover every topic in the syllabus. **Speed:** watch at 1.5× and read only the **words**, **kid**, **formula** and **remember** boxes, the figures and **one** worked example per hour. Leave the long derivations, extra examples and practice questions for revision if time is left.
+
+| Hour | Chapters | Videos | Do this one example |
+|---|---|---|---|
+| 1 | 1–2 Semiconductors, PN diode | 1–5: doping, drift/diffusion, V–I curve, diode equation, breakdown | Example 2.3 (silicon diode current) |
+| 2 | 3–7 Zener, tunnel, varactor, LED, photodiode | 6–10 | Example 3.1 (choosing $R_S$) |
+| 3 | 8–13 SCR, TRIAC, DIAC, UJT, Fermi level, junction | 11–17 | §10.5 oscillator frequency; learn each device's curve shape |
+| 4 | 14–15 Rectifiers, filters | 18–21: half-wave analysis, bridge, capacitor filter, π filter | one problem from §14.6, then table §15.7 |
+| 5 | 16–17 BJT DC | 22–24: load line, fixed bias, divider bias | Example 17.4 (divider bias) |
+| 6 | 18–19 BJT AC, hybrid-π | 25–27: $r_e$ model, $h$-parameter CE, hybrid-π | summary table §18.11 |
+| 7 | 20–21 Stability, Darlington | 28–30: $S$ for divider bias, thermal runaway, Darlington | Example 20.1 |
+| 8 | 22–24 JFET, bias, MOSFET, CMOS | 31–37 | Example 23.1 (fixed bias) |
+| 9 | 25–27 FET ac, frequency response, lab | 38–43: CS amplifier, source follower, low frequency, Miller, high frequency, CE characteristics | Example 26.1 |
+| 10 | 28–29 | none | Formula sheet (Ch. 28), then Mock Part A + one Part B/D question, timed |
+
+Video lengths could not be checked automatically. Most are single-topic lectures of roughly 5–20 minutes, so 43 videos at 1.5× take about 5–6 hours, which leaves about 4 hours for reading. If one runs long, jump to its worked example. If you fall behind, read that hour's boxes and skip its videos: the notes alone cover the full syllabus.
+:::
+
 ::: flag Read once
 I compared every class solution with the slides and re-did the arithmetic. A handful of class numericals contain slips (for example the half-wave rectifier problem treats a 55 V rms secondary as a 110 V peak). Each is explained where it occurs and collected in Chapter 30. **In the exam follow the method your teacher used, but know why the clean answer differs.**
 :::

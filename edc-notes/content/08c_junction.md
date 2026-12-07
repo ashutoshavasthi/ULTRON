@@ -110,6 +110,10 @@ Equivalent forms using $n_{n0}=N_D$, $p_{n0}=n_i^2/N_D$, $p_{p0}=N_A$, $n_{p0}=n
 At equilibrium the **Fermi level is the same** on both sides (a flat line). It is the **band edges** that bend. The height of the bend is $E_0=qV_0$, the barrier carriers must climb.
 :::
 
+::: watch
+@yt m9_npNgzLnw | Energy band diagram of Open circuit PN junction and Contact potential | ANITS ECE | language not checked | length not checked | video 17 of 43, for §13.4 Energy-band structure of the open-circuited junction
+:::
+
 ## 13.5 Worked problems from your class
 
 ::: ex Example 13.1: Contact potential of a germanium diode
