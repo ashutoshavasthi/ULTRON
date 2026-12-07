@@ -577,6 +577,22 @@ def lab_rectifier(full=False, filt=False):
     c.save(nm)
 
 
+def mos_symbols():
+    """Symbol sheet: n/p JFET, n/p D-MOSFET, n/p E-MOSFET."""
+    c = Ckt(15.6, 4.2)
+    items = [("jfet", "n", None, "n-JFET"), ("jfet", "p", None, "p-JFET"),
+             ("mos", "n", "dep", "n D-MOSFET"), ("mos", "p", "dep", "p D-MOSFET"),
+             ("mos", "n", "enh", "n E-MOSFET"), ("mos", "p", "enh", "p E-MOSFET")]
+    for i, (dev, kind, mode, nm) in enumerate(items):
+        cx = 1.5 + i * 2.55
+        if dev == "jfet":
+            c.jfet(cx, 2.4, kind, label_g="G", label_d="D", label_s="S")
+        else:
+            c.mosfet(cx, 2.4, kind, mode=mode, label_g="G", label_d="D", label_s="S")
+        c.text(cx, 0.35, nm, size=9.5, weight="bold")
+    c.save("c_mos_symbols")
+
+
 def run_all():
     h_fixed(); h_unbypassed(); h_unbypassed(True); h_follower(); h_follower_out(); h_collfb()
     giacoletto(); pi_models(); t_model(); sedra_75()
@@ -584,7 +600,7 @@ def run_all():
     darlington_pair(); darlington_selfbias(); darlington_selfbias(True); current_mirror()
     jfet_fixed(); jfet_self(); jfet_self(True, "c_jfet_self_cs"); fet_divider(); fet_divider("c_dmos_vdiv", "dep", False)
     fet_divider("c_emos_vdiv", "enh", False); jfet_self(False, "c_dmos_self", "dep"); emos_feedback(); dmos_zero_bias(); jfet_cg(); source_follower()
-    fet_model()
+    fet_model(); mos_symbols()
     for k in ("fixed", "self_unbyp", "vdiv", "follower", "cg"):
         fet_ac(k)
     cmos_inverter(); rc_highpass(); bjt_lowfreq(); miller()
