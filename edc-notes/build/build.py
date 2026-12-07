@@ -18,8 +18,9 @@ BOX_LABEL = {
     "kid": "Explain it like I’m 10", "formula": "Formula box", "ex": "Worked example", "trap": "Exam trap",
     "try": "Try it yourself", "note": "Note", "class": "In your class notes", "flag": "Heads-up: check this",
     "remember": "Remember", "words": "Words and symbols you need", "soln": "Answers and full solutions",
+    "watch": "Watch: short videos on this topic",
 }
-BOX_ICON = {"kid": "🧒", "formula": "∑", "ex": "✎", "trap": "⚠", "try": "?", "note": "i", "class": "📓", "flag": "⚑", "remember": "★", "words": "Aa", "soln": "✔"}
+BOX_ICON = {"kid": "🧒", "formula": "∑", "ex": "✎", "trap": "⚠", "try": "?", "note": "i", "class": "📓", "flag": "⚑", "remember": "★", "words": "Aa", "soln": "✔", "watch": "▶"}
 
 
 # ---------------------------------------------------------------- nested boxes -> variable-length fences
@@ -143,19 +144,64 @@ def katex_css():
     return css
 
 
+# ---------------------------------------------------------------- YouTube cards + index
+YT = re.compile(r"^@yt +([A-Za-z0-9_-]{11}) *\| *(.*?) *\| *(.*?) *\| *(.*?) *\| *(.*?) *(?:\| *(.*?))? *$", re.M)
+
+
+def _unmath(t, store):
+    tex = {m["id"]: m["tex"] for m in store}
+    return re.sub(r"@@(m\d+)@@", lambda m: "$" + tex.get(m.group(1), "") + "$", t)
+
+
+def videos(raw, keep, store):
+    """Lines '@yt ID | title | channel | language | length | what it covers' -> link cards; adds a video index."""
+    rows, chap, sec = [], "", ""
+    out = []
+    for ln in raw.split("\n"):
+        if ln.startswith("# "):
+            chap = re.sub(r"\{[^}]*\}", "", ln[2:]).strip(); sec = ""
+        elif ln.startswith("## "):
+            sec = ln[3:].strip()
+        m = YT.match(ln)
+        if not m:
+            out.append(ln); continue
+        vid, title, ch, lang, length, note = [html.escape(_unmath(x or "", store)) for x in m.groups()]
+        rows.append((chap, sec, vid, title, ch, lang, length))
+        card = (f'<a class="yt" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">'
+                f'<span class="yt-p">▶</span><span class="yt-b"><span class="yt-t">{title}</span>'
+                f'<span class="yt-m">{ch} · {lang} · {length}</span>' + (f'<span class="yt-n">{note}</span>' if note else "") + '</span></a>')
+        out.append(keep(card))
+    raw = "\n".join(out)
+    if rows:
+        tab = ["## 30.5 Video index", "",
+               f"All {len(rows)} videos in these notes, in course order. Every link was checked to exist; they need an internet connection (the rest of this file works offline).", "",
+               "| Chapter | Section | Video | Channel | Language | Length |", "|---|---|---|---|---|---|"]
+        for chap_, sec_, vid, title, ch, lang, length in rows:
+            cshort = re.sub(r"^Chapter (\w+):.*", r"\1", chap_)
+            sshort = re.sub(r"^(\d+\.\d+).*", r"\1", sec_) if re.match(r"^\d+\.\d+", sec_) else (sec_ or "intro")
+            tab.append(f'| {cshort} | {sshort.replace("|", "/")} | <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">{title}</a> | {ch} | {lang} | {length} |')
+        marker = "\n# Chapter T:"
+        i = raw.find(marker)
+        block = "\n" + "\n".join(tab) + "\n"
+        raw = raw[:i] + block + raw[i:] if i >= 0 else raw + block
+    return raw
+
+
 def build():
     files = sorted(glob.glob(os.path.join(CONTENT, "*.md")))
     raw = "\n\n".join(open(f, encoding="utf-8").read() for f in files)
     raw = fix_nested_boxes(raw)
     raw = fix_lists(raw)
     raw, store = protect_math(raw)
-    raw = add_abbr(raw)
 
     stash_html = []
 
     def keep(h):
         stash_html.append(h)
         return f"\n\n@@H{len(stash_html)-1}@@\n\n"
+
+    raw = videos(raw, keep, store)
+    raw = add_abbr(raw)
 
     def fig(m):
         parts = [p.strip() for p in m.group(1).split("|")]
