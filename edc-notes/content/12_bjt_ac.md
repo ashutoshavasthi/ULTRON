@@ -306,7 +306,146 @@ Self-bias (class p. 54 sketch): with the bypass capacitor it reduces to the same
 **Answer:** $Z_i=1.49\ \text{k}\Omega$; $Z_o=2.11\ \text{k}\Omega$; $A_v\approx-147$ ($-140$ exact); $A_i=100$.
 :::
 
-## 18.10 Summary of amplifier behaviour
+## 18.10 Every CE circuit with the $h$-parameter model (class notes 19-10-26)
+
+*Class notes EDC 19-10-26, pp. 1–6.* Your class redid every circuit of §18.3–18.7 with the **hybrid model**. The method never changes:
+
+1. Draw the ac equivalent (dc sources and capacitors → short circuits).
+2. Replace the transistor by $h_{ie}$ (between base and emitter) and the dependent source $h_{fe}I_b$ (collector to emitter), with $1/h_{oe}$ across it ($h_{re}\approx0$).
+3. Write $V_i$ in terms of $I_b$ to get $Z_b$, then $Z_i$; write $V_o$ in terms of $I_b$ to get $A_v$.
+
+::: remember Translation between the two models
+$h_{ie}=\beta r_e$, $h_{fe}=\beta$, $1/h_{oe}=r_o$. Every $h$-formula below becomes the $r_e$-formula of §18.3–18.7 when you put $h_{ie}=\beta r_e$ and $h_{fe}=\beta$ (and $1+h_{fe}\approx h_{fe}$).
+:::
+
+### (1) Fixed bias (class p. 1)
+
+{{fig c_h_fixed|Fixed bias, hybrid model: $R_B$, $h_{ie}$, $h_{fe}I_b$, $1/h_{oe}$ and $R_C$ all sit between the signal line and ground.|92}}
+
+$$Z_i=R_B\parallel h_{ie},\qquad Z_o=\frac1{h_{oe}}\parallel R_C\approx R_C,\qquad A_v=-\frac{h_{fe}}{h_{ie}}\left(\frac1{h_{oe}}\parallel R_C\right)\approx-\frac{h_{fe}R_C}{h_{ie}},\qquad A_i\approx h_{fe}.$$
+
+**Derivation of $A_v$ (class p. 1):** $V_i=h_{ie}I_b$ and $V_o=-I_oZ_o=-h_{fe}I_b\left(\tfrac1{h_{oe}}\parallel R_C\right)$. Divide: $A_v=V_o/V_i=-\dfrac{h_{fe}}{h_{ie}}\left(\tfrac1{h_{oe}}\parallel R_C\right)$.
+
+### (2) Self-bias (emitter bias)
+
+**With bypass capacitor** (class p. 2): $C_E$ shorts $R_E$, so the circuit **is** the fixed-bias circuit. All four results are the same as (1).
+
+**Without bypass ("un-bypassed")** (class pp. 2–3):
+
+{{fig c_h_unbyp|Self-bias without $C_E$: $h_{ie}$ and $R_E$ are in series from base to ground, and the emitter current $(1+h_{fe})I_b$ flows through $R_E$.|90}}
+
+**Step 1: input loop.** $V_i=h_{ie}I_b+I_eR_E=h_{ie}I_b+(1+h_{fe})I_bR_E$.
+**Step 2: impedance looking into the base.**
+$$Z_b=\frac{V_i}{I_b}=h_{ie}+(1+h_{fe})R_E\qquad\Rightarrow\qquad Z_i=R_B\parallel Z_b.$$
+**Step 3: output.** $V_o=-I_cR_C=-h_{fe}I_bR_C$ (ignoring $h_{oe}$), so $Z_o=R_C$.
+**Step 4: gain.**
+$$A_v=\frac{V_o}{V_i}=\frac{-h_{fe}I_bR_C}{I_b\,[h_{ie}+(1+h_{fe})R_E]}=\boxed{-\frac{h_{fe}R_C}{h_{ie}+(1+h_{fe})R_E}}\approx-\frac{R_C}{R_E}.$$
+
+::: kid Why $R_E$ looks $(1+h_{fe})$ times bigger
+The base current is tiny, but the emitter current is $(1+h_{fe})$ times bigger and it all goes through $R_E$. Seen from the base, $R_E$ "pushes back" as if it were $(1+h_{fe})R_E$: a 1 kΩ emitter resistor looks like about 100 kΩ.
+:::
+
+### (3) Voltage-divider bias (class pp. 3–4)
+
+**With bypass:** exactly like fixed bias, with $R_B$ replaced by $R_1\parallel R_2$:
+$$Z_i=R_1\parallel R_2\parallel h_{ie},\qquad Z_o\approx R_C,\qquad A_v\approx-\frac{h_{fe}R_C}{h_{ie}}.$$
+
+**Without bypass:**
+
+{{fig c_h_vdiv_unbyp|Divider bias without $C_E$: same as the un-bypassed self-bias circuit with $R_B\to R_1\parallel R_2$.|90}}
+
+$V_b=I_bh_{ie}+(I_b+h_{fe}I_b)R_E$, so
+$$Z_b=h_{ie}+(1+h_{fe})R_E,\qquad Z_i=R_1\parallel R_2\parallel Z_b,\qquad Z_o=R_C,\qquad A_v=-\frac{h_{fe}R_C}{h_{ie}+(1+h_{fe})R_E}.$$
+
+### (4) Emitter follower (class pp. 4–5)
+
+{{fig c_h_follower|Emitter follower: collector at ac ground; the output is the emitter voltage across $R_E$.|90}}
+
+**Step 1: input.** $V_i=h_{ie}I_b+(I_b+h_{fe}I_b)R_E$, so $Z_b=h_{ie}+(1+h_{fe})R_E$ and $Z_i=R_B\parallel Z_b$ (large).
+**Step 2: emitter current.** $I_e=(1+h_{fe})I_b=(1+h_{fe})\dfrac{V_i}{Z_b}=\dfrac{V_i(1+h_{fe})}{h_{ie}+(1+h_{fe})R_E}\approx\dfrac{V_i}{R_E+h_{ie}/h_{fe}}$ (divide top and bottom by $h_{fe}$).
+**Step 3: what that means.** The emitter behaves as if a source $V_i$ drives $R_E$ through a small resistor $h_{ie}/h_{fe}$:
+
+{{fig c_h_follower_out|Equivalent seen from the emitter: $V_i$ in series with $h_{ie}/h_{fe}$, feeding $R_E$.|62}}
+
+**Step 4: output impedance.** $Z_o=R_E\parallel\dfrac{h_{ie}}{h_{fe}}$ (very small).
+**Step 5: gain, by the voltage-divider rule.** $V_o=\dfrac{R_EV_i}{R_E+h_{ie}/h_{fe}}$, so
+$$A_v=\frac{R_E}{R_E+h_{ie}/h_{fe}}\approx1\quad(\text{because }R_E\gg h_{ie}/h_{fe}).$$
+
+::: flag Class p. 4: a crossed-out first try
+The first attempt on p. 4 ($Z_i=R_B\parallel h_{ie}$, $Z_o=R_E\parallel1/h_{oe}$) is struck out in your notes, and rightly so: $R_E$ is **not** bypassed, so it must appear in $Z_b$. Use the p. 5 results above.
+:::
+
+### (5) Collector dc-feedback (class pp. 6–7)
+
+The feedback resistor is split into $R_{F1}$ and $R_{F2}$ with a capacitor from their junction to ground. For ac, $R_{F1}$ appears from base to ground and $R_{F2}$ from collector to ground.
+
+{{fig c_h_collfb|Collector dc feedback, hybrid model: $R_{F1}$ across the input, $R_{F2}$ across the output.|95}}
+
+$$Z_i=R_{F1}\parallel h_{ie},\qquad Z_o=R_{F2}\parallel R_C\parallel\frac1{h_{oe}}\approx R_{F2}\parallel R_C.$$
+With $I_b=V_i/h_{ie}$ and $V_o=-I_oZ_o=-h_{fe}I_b\left(R_{F2}\parallel R_C\parallel\tfrac1{h_{oe}}\right)$:
+$$A_v=-\frac{h_{fe}}{h_{ie}}\left(R_{F2}\parallel R_C\parallel\frac1{h_{oe}}\right)\approx-\frac{h_{fe}\,(R_{F2}\parallel R_C)}{h_{ie}}.$$
+
+::: flag Class p. 7: a label slip
+The last line on p. 7 reads $A_v\approx-h_{fe}(R_{E2}\parallel R_2)/h_{ie}$. It should be $R_{F2}\parallel R_C$, exactly as in the line above it.
+:::
+
+### Summary table ($h$-parameter results)
+
+| Circuit | $Z_b$ | $Z_i$ | $Z_o$ | $A_v$ |
+|---|---|---|---|---|
+| Fixed bias / self-bias with $C_E$ | $h_{ie}$ | $R_B\parallel h_{ie}$ | $R_C\parallel1/h_{oe}$ | $-h_{fe}R_C/h_{ie}$ |
+| Self-bias without $C_E$ | $h_{ie}+(1+h_{fe})R_E$ | $R_B\parallel Z_b$ | $R_C$ | $-h_{fe}R_C/Z_b$ |
+| Divider with $C_E$ | $h_{ie}$ | $R_1\parallel R_2\parallel h_{ie}$ | $R_C$ | $-h_{fe}R_C/h_{ie}$ |
+| Divider without $C_E$ | $h_{ie}+(1+h_{fe})R_E$ | $R_1\parallel R_2\parallel Z_b$ | $R_C$ | $-h_{fe}R_C/Z_b$ |
+| Emitter follower | $h_{ie}+(1+h_{fe})R_E$ | $R_B\parallel Z_b$ | $R_E\parallel h_{ie}/h_{fe}$ | $R_E/(R_E+h_{ie}/h_{fe})\approx1$ |
+| Collector dc feedback | $h_{ie}$ | $R_{F1}\parallel h_{ie}$ | $R_{F2}\parallel R_C$ | $-h_{fe}(R_{F2}\parallel R_C)/h_{ie}$ |
+
+::: ex Example 18.8: Self-bias with and without $C_E$ ($h$-model)
+**Given:** $R_B=470$ kΩ, $R_C=2.2$ kΩ, $R_E=0.56$ kΩ, $h_{ie}=1.2$ kΩ, $h_{fe}=100$ ($h_{oe}$ ignored).
+**Find:** $Z_i$, $Z_o$, $A_v$ (a) without $C_E$, (b) with $C_E$.
+**Formula:** $Z_b=h_{ie}+(1+h_{fe})R_E$, $Z_i=R_B\parallel Z_b$, $A_v=-h_{fe}R_C/Z_b$.
+
+**(a) Step 1:** $Z_b=1.2+101\times0.56=1.2+56.56=57.76$ kΩ.
+**Step 2:** $Z_i=470\parallel57.76=\dfrac{470\times57.76}{527.76}=51.4$ kΩ.
+**Step 3:** $A_v=-\dfrac{100\times2.2}{57.76}=-3.81$; $Z_o=R_C=2.2$ kΩ.
+**(b) Step 4:** with $C_E$, $Z_i=470\parallel1.2=\dfrac{470\times1.2}{471.2}=1.20$ kΩ and $A_v=-\dfrac{100\times2.2}{1.2}=-183$.
+
+**Answer:** (a) $Z_i=51.4$ kΩ, $A_v=-3.81$; (b) $Z_i=1.20$ kΩ, $A_v=-183$; $Z_o=2.2$ kΩ in both.
+**What it means:** removing $C_E$ cuts the gain about 48 times but raises $Z_i$ about 43 times and makes the gain almost independent of the transistor ($\approx-R_C/R_E=-3.9$).
+:::
+
+::: ex Example 18.9: Divider bias, both cases ($h$-model)
+**Given:** $R_1=56$ kΩ, $R_2=8.2$ kΩ, $R_C=6.8$ kΩ, $R_E=1.5$ kΩ, $h_{ie}=2.5$ kΩ, $h_{fe}=90$.
+
+**Step 1:** $R_1\parallel R_2=\dfrac{56\times8.2}{64.2}=7.15$ kΩ.
+**Bypassed. Step 2:** $Z_i=7.15\parallel2.5=\dfrac{7.15\times2.5}{9.65}=1.85$ kΩ. **Step 3:** $A_v=-\dfrac{90\times6.8}{2.5}=-245$.
+**Un-bypassed. Step 4:** $Z_b=2.5+91\times1.5=139$ kΩ. **Step 5:** $Z_i=7.15\parallel139=\dfrac{7.15\times139}{146.15}=6.80$ kΩ. **Step 6:** $A_v=-\dfrac{90\times6.8}{139}=-4.40$.
+
+**Answer:** bypassed $Z_i=1.85$ kΩ, $A_v=-245$; un-bypassed $Z_i=6.80$ kΩ, $A_v=-4.40$; $Z_o=6.8$ kΩ.
+:::
+
+::: ex Example 18.10: Emitter follower ($h$-model)
+**Given:** $R_B=220$ kΩ, $R_E=3.3$ kΩ, $h_{ie}=1$ kΩ, $h_{fe}=100$.
+
+**Step 1:** $Z_b=1+101\times3.3=334.3$ kΩ.
+**Step 2:** $Z_i=220\parallel334.3=\dfrac{220\times334.3}{554.3}=132.7$ kΩ.
+**Step 3:** $h_{ie}/h_{fe}=1000/100=10\ \Omega$, so $Z_o=3300\parallel10=\dfrac{3300\times10}{3310}=9.97\ \Omega$.
+**Step 4:** $A_v=\dfrac{3300}{3300+10}=0.997$.
+
+**Answer:** $Z_i=133$ kΩ (high), $Z_o\approx10\ \Omega$ (very low), $A_v=0.997$ (≈1, no inversion). That is why the follower is used as a **buffer**.
+:::
+
+::: ex Example 18.11: Collector dc feedback ($h$-model)
+**Given:** $R_{F1}=120$ kΩ, $R_{F2}=68$ kΩ, $R_C=3$ kΩ, $h_{ie}=1.5$ kΩ, $h_{fe}=140$, $h_{oe}=20\ \mu$S.
+
+**Step 1:** $Z_i=120\parallel1.5=\dfrac{120\times1.5}{121.5}=1.48$ kΩ.
+**Step 2:** $1/h_{oe}=50$ kΩ. $R_{F2}\parallel R_C=\dfrac{68\times3}{71}=2.87$ kΩ, then $2.87\parallel50=\dfrac{2.87\times50}{52.87}=2.72$ kΩ $=Z_o$.
+**Step 3:** $A_v=-\dfrac{140\times2.72}{1.5}=-254$ (ignoring $h_{oe}$: $-\dfrac{140\times2.87}{1.5}=-268$).
+
+**Answer:** $Z_i=1.48$ kΩ; $Z_o=2.72$ kΩ; $A_v\approx-254$.
+:::
+
+## 18.11 Summary of amplifier behaviour
 
 | | CE | CB | CC (emitter follower) |
 |---|---|---|---|
@@ -316,7 +455,7 @@ Self-bias (class p. 54 sketch): with the bypass capacitor it reduces to the same
 | $A_i$ | $\beta$ | $\approx1$ | $\approx\beta+1$ |
 | Phase | **180°** | 0° | 0° |
 
-## 18.11 Practice
+## 18.12 Practice
 
 ::: try Questions for Chapter 18
 1. Give the four steps to obtain the ac equivalent of a transistor amplifier.
@@ -326,6 +465,8 @@ Self-bias (class p. 54 sketch): with the bypass capacitor it reduces to the same
 5. Hybrid model: $h_{ie}=1.2\ \text{k}$, $h_{fe}=120$, $R_B=470\ \text{k}$, $R_C=2\ \text{k}$. Find $Z_i$, $A_v$, $A_i$.
 6. Explain why $r_e$ is a **dc** quantity, and why the CE amplifier inverts the signal.
 7. $V_A=100$ V, $I_{CQ}=2$ mA. Find $r_o$.
+8. ($h$-model, class 19-10-26) Divider bias: $R_1=82$ kΩ, $R_2=22$ kΩ, $R_C=5.6$ kΩ, $R_E=1.2$ kΩ, $h_{ie}=1.8$ kΩ, $h_{fe}=110$. Find $Z_i$ and $A_v$ with and without $C_E$.
+9. ($h$-model) Emitter follower: $R_B=270$ kΩ, $R_E=2.2$ kΩ, $h_{ie}=0.9$ kΩ, $h_{fe}=120$. Find $Z_i$, $Z_o$, $A_v$.
 :::
 
 ::: soln Answers and full solutions
@@ -391,5 +532,24 @@ Self-bias (class p. 54 sketch): with the bypass capacitor it reduces to the same
 **Step 1.** $r_o=\dfrac{100\ \text{V}}{2\times10^{-3}\ \text{A}}=50\,000\ \Omega$.
 
 **Answer:** **50 kΩ**.
+</details>
+
+<details markdown="1"><summary>Solution 8</summary>
+
+**Step 1:** $R_1\parallel R_2=\dfrac{82\times22}{104}=17.35$ kΩ.
+**With $C_E$. Step 2:** $Z_i=17.35\parallel1.8=\dfrac{17.35\times1.8}{19.15}=1.63$ kΩ. **Step 3:** $A_v=-\dfrac{110\times5.6}{1.8}=-342$.
+**Without $C_E$. Step 4:** $Z_b=1.8+111\times1.2=135$ kΩ. **Step 5:** $Z_i=17.35\parallel135=\dfrac{17.35\times135}{152.35}=15.4$ kΩ. **Step 6:** $A_v=-\dfrac{110\times5.6}{135}=-4.56$.
+
+**Answer:** with $C_E$: 1.63 kΩ, −342; without: 15.4 kΩ, −4.56.
+</details>
+
+<details markdown="1"><summary>Solution 9</summary>
+
+**Step 1:** $Z_b=0.9+121\times2.2=267.1$ kΩ.
+**Step 2:** $Z_i=270\parallel267.1=\dfrac{270\times267.1}{537.1}=134$ kΩ.
+**Step 3:** $h_{ie}/h_{fe}=900/120=7.5\ \Omega$; $Z_o=2200\parallel7.5=\dfrac{2200\times7.5}{2207.5}=7.47\ \Omega$.
+**Step 4:** $A_v=\dfrac{2200}{2200+7.5}=0.997$.
+
+**Answer:** $Z_i\approx134$ kΩ, $Z_o\approx7.5\ \Omega$, $A_v\approx0.997$.
 </details>
 :::
