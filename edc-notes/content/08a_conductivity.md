@@ -143,8 +143,9 @@ Treating $N_c/N_D$ as constant is an idealisation (in reality $N_c\propto T^{3/2
 :::
 
 ::: watch
-@yt 3yPJ3X-rgnY | Lecture: 20 Fermi level in intrinsic and extrinsic semiconductors in hindi / /  Fermi  Energy. | Quick Learn | Hindi | length not checked | video 15 of 43, for §11.4 Fermi level in a doped semiconductor
+@yt 3yPJ3X-rgnY | Lecture: 20 Fermi level in intrinsic and extrinsic semiconductors in hindi / /  Fermi  Energy. | Quick Learn | Hindi | length not checked | Fast-track 16 of 35 · covers Ch 11 conductivity, Fermi level, mass action · then solve: Examples 11.1–11.5
 :::
+
 
 ## 11.5 Mass-action law and charge densities
 
@@ -188,9 +189,6 @@ The class calculation gives the **thermal-equilibrium** hole density $p_{n0}=n_i
 :::
 :::
 
-::: watch
-@yt 4a6LIOHnmKU | Law of Mass Action in Hindi - Analog Electronics / Tech Gurukul | Tech Gurukul | Hindi | length not checked | video 16 of 43, for §11.5 Mass-action law and charge densities
-:::
 
 ## 11.6 Variation with temperature
 

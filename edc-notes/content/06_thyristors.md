@@ -80,8 +80,9 @@ The load is connected in series with the anode, and the **anode is kept positive
 <span class="tag">extra</span> **Latching current** $I_L$ is the minimum anode current needed to keep the SCR on right after the gate pulse is removed; **holding current** $I_H$ is the minimum to stay on afterwards. To turn an SCR off, reduce its anode current below $I_H$ or reverse the anode voltage briefly (in ac circuits this happens automatically every negative half-cycle).
 
 ::: watch
-@yt CjXng9WbYOw | Lecture 3 SCR (Thyristor) Mode of Operations, Working, V-I Characteristics In Hindi. | Quick Learn | Hindi | length not checked | video 11 of 43, for §8.5 V–I characteristic and the three states
+@yt CjXng9WbYOw | Lecture 3 SCR (Thyristor) Mode of Operations, Working, V-I Characteristics In Hindi. | Quick Learn | Hindi | length not checked | Fast-track 13 of 35 · covers Ch 8 SCR · then solve: Example 8.1
 :::
+
 
 ## 8.6 Power control by firing angle <span class="tag">extra</span>
 
@@ -257,8 +258,9 @@ The slide's sentence about the sensitivity of modes 2 and 3 is muddled. The stan
 * **Uses:** control circuits, high-power lamp switching, AC power control.
 
 ::: watch
-@yt OOyyC7e7x7Y | Lecture 11 TRIAC mode of operations and V-I characteristics HINDI | Quick Learn | Hindi | length not checked | video 12 of 43, for §9.1 TRIAC
+@yt OOyyC7e7x7Y | Lecture 11 TRIAC mode of operations and V-I characteristics HINDI | Quick Learn | Hindi | length not checked | Fast-track 14 of 35 · covers §9.1 TRIAC · then solve: (theory)
 :::
+
 
 ## 9.2 DIAC
 
@@ -282,9 +284,6 @@ The slide's sentence about the sensitivity of modes 2 and 3 is muddled. The stan
 In a lamp dimmer a resistor–capacitor pair charges as the AC wave rises. When the capacitor voltage reaches the DIAC's breakover voltage (about 30 V), the DIAC suddenly conducts and dumps a pulse into the TRIAC's gate, firing it. A bigger resistor makes the capacitor charge more slowly, so the TRIAC fires **later** in each half-cycle and the lamp receives **less power**: it dims.
 :::
 
-::: watch
-@yt mZJSm4-_wSU | 🔴 DIAC in Hindi / Diac Construction and Working // in Hindi for M.Sc. | True Point | Hindi | length not checked | video 13 of 43, for §9.2 DIAC
-:::
 
 ## 9.3 Comparison
 

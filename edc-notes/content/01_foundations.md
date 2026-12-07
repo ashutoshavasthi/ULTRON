@@ -106,8 +106,9 @@ An N-type bar has many free electrons but also exactly as many **fixed positive 
 :::
 
 ::: watch
-@yt 5WO24bCO9uo | Intrinsic vs Extrinsic Semiconductors // N type vs P type Semiconductor // PHYSICS // in हिन्दी | Gautam Varde | Hindi | length not checked | video 1 of 43, for §1.3 Intrinsic and extrinsic semiconductors
+@yt 5WO24bCO9uo | Intrinsic vs Extrinsic Semiconductors // N type vs P type Semiconductor // PHYSICS // in हिन्दी | Gautam Varde | Hindi | length not checked | Fast-track 1 of 35 · covers §1.1–1.3 energy bands, doping · then solve: Example 1.1
 :::
+
 
 ## 1.4 Two ways charge moves: drift and diffusion (preview)
 
@@ -117,8 +118,9 @@ An N-type bar has many free electrons but also exactly as many **fixed positive 
 Chapter 12 covers both properly. The diode works because these two currents fight each other and cancel.
 
 ::: watch
-@yt GMH5rYbMkgs | Drift and Diffusion Current (Semiconductors) PHYSICS (BTech 1st year)(in हिन्दी) | Gautam Varde | Hindi | length not checked | video 2 of 43, for §1.4 Two ways charge moves: drift and diffusion (preview)
+@yt GMH5rYbMkgs | Drift and Diffusion Current (Semiconductors) PHYSICS (BTech 1st year)(in हिन्दी) | Gautam Varde | Hindi | length not checked | Fast-track 2 of 35 · covers §1.4 and Ch 12 drift, diffusion · then solve: Examples 12.1, 12.2
 :::
+
 
 ## 1.5 A first look at the PN diode
 

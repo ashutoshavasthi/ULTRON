@@ -38,6 +38,10 @@ A **bipolar junction transistor (BJT)** is like a big water tap controlled by a 
 * In normal (active) operation: **emitter–base junction forward biased**, **collector–base junction reverse biased**.
 * The emitter **injects** carriers into the base. Because the base is very thin and lightly doped, almost all of them cross to the collector, which collects them.
 
+::: watch
+@yt TnpUupsbZ_0 | BJT transistor NPN & PNP working difference, in Hindi | G K Agrawal | Hindi | length not checked | Fast-track 21 of 35 · covers §16.1–16.3 BJT working, regions · then solve: Example 16.1
+:::
+
 ## 16.2 Basic current relations
 
 ::: formula Formulas from the top of your class p. 39
@@ -133,8 +137,9 @@ If the calculated $I_C=\beta I_B$ is bigger than $I_{C,sat}$, the transistor is 
 :::
 
 ::: watch
-@yt tNrRcR4-XhM | Dc load line and operating point of transistor hindi | Learning Electronics | Hindi | length not checked | video 22 of 43, for §16.5 DC load line
+@yt tNrRcR4-XhM | Dc load line and operating point of transistor hindi | Learning Electronics | Hindi | length not checked | Fast-track 22 of 35 · covers §16.4–16.5 load line, Q-point · then solve: Examples 16.2, 16.3
 :::
+
 
 ## 16.6 Frequency response (class note, p. 40)
 
@@ -261,8 +266,9 @@ $I_B$ is fixed by $R_B$, but $I_C=\beta I_B$ follows $\beta$, which varies betwe
 :::
 
 ::: watch
-@yt rOg_9yID6yU | 5. Numerical on Fixed Bias Circuit / Transistor Biasing in Hindi / Tech Gurukul by Dinesh Arya | Tech Gurukul | Hindi | length not checked | video 23 of 43, for §17.1 Fixed-bias circuit
+@yt rOg_9yID6yU | 5. Numerical on Fixed Bias Circuit / Transistor Biasing in Hindi / Tech Gurukul by Dinesh Arya | Tech Gurukul | Hindi | length not checked | Fast-track 23 of 35 · covers §17.1 fixed bias · then solve: Example 17.1
 :::
+
 
 ## 17.2 Emitter-bias (self-bias) circuit
 
@@ -366,8 +372,9 @@ $\beta$ does not appear, so $I_C$ hardly depends on it. **Saturation:** $I_{C,sa
 :::
 
 ::: watch
-@yt Zlq-hzwDsC4 | 14. Voltage Divider / Potential Divider Biasing Method / Very Important / Easy Explanation in Hindi | Tech Gurukul | Hindi | length not checked | video 24 of 43, for §17.3 Voltage-divider bias
+@yt Zlq-hzwDsC4 | 14. Voltage Divider / Potential Divider Biasing Method / Very Important / Easy Explanation in Hindi | Tech Gurukul | Hindi | length not checked | Fast-track 24 of 35 · covers §17.2–17.4 emitter, divider, feedback bias · then solve: Examples 17.2–17.5
 :::
+
 
 ## 17.4 Collector-feedback bias
 

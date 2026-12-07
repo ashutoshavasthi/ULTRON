@@ -159,8 +159,9 @@ $$\boxed{T=R_EC_E\ln\frac{1}{1-\eta}=2.303\,R_EC_E\log_{10}\frac{1}{1-\eta}},\qq
 :::
 
 ::: watch
-@yt CvFehghip7I | 🔴 UJT as Relaxation Oscillator - Time Period and Frequency // in Hindi | True Point | Hindi | length not checked | video 14 of 43, for §10.5 UJT as a relaxation oscillator
+@yt CvFehghip7I | 🔴 UJT as Relaxation Oscillator - Time Period and Frequency // in Hindi | True Point | Hindi | length not checked | Fast-track 15 of 35 · covers Ch 10 UJT and relaxation oscillator · then solve: Examples 10.1–10.3
 :::
+
 
 ## 10.6 Applications
 

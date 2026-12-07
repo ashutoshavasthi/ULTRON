@@ -47,9 +47,6 @@ If the two transistors are identical, $\beta_D\approx\beta^2$. Commercial Darlin
 
 **Uses:** emitter followers with very high input impedance (buffers), power-amplifier output stages, relay/motor/lamp drivers from logic outputs, touch and light sensors.
 
-::: watch
-@yt bmaVTagMVQk | Darlington pair transistor (BJT) amplifier, small signal gain, impedance (Hindi) | ELECTRONIC SOLUTION INDIA | Hindi | length not checked | video 30 of 43, for §21.1 The Darlington connection (class p. 7)
-:::
 
 ## 21.2 Darlington self-bias (class p. 8)
 

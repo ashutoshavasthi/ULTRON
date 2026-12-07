@@ -85,8 +85,9 @@ Exactly $4/\pi^2=0.4053$ (40.5 %). Your slides round it to **40.6 %**; the class
 4. **dc saturation of the transformer core** (magnetising current, hysteresis loss, harmonics).
 
 ::: watch
-@yt D5SYDRDviIw | Mathematical Analysis of Half Wave Rectifier ( Rectifier Efficiency, Ripple Factor) // in Hindi | True Point | Hindi | length not checked | video 18 of 43, for §14.2 Half-wave rectifier (HWR)
+@yt D5SYDRDviIw | Mathematical Analysis of Half Wave Rectifier ( Rectifier Efficiency, Ripple Factor) // in Hindi | True Point | Hindi | length not checked | Fast-track 17 of 35 · covers §14.1–14.2 half-wave rectifier · then solve: Example 14.1
 :::
+
 
 ## 14.3 Centre-tap full-wave rectifier
 
@@ -129,8 +130,9 @@ The analysis is the same as the centre-tap one, with three differences:
 The output waveform is the same as for the centre-tap circuit (see the figure in §14.1).
 
 ::: watch
-@yt 6O0tjpBAAEQ | Bridge Rectifier Working in Hindi (ब्रिज रेक्टिफायर कैसे कार्य करता है) | Sourabh Sharma Hindi Channel | Hindi | length not checked | video 19 of 43, for §14.4 Full-wave bridge rectifier
+@yt 6O0tjpBAAEQ | Bridge Rectifier Working in Hindi (ब्रिज रेक्टिफायर कैसे कार्य करता है) | Sourabh Sharma Hindi Channel | Hindi | length not checked | Fast-track 18 of 35 · covers §14.3–14.5 full-wave and bridge · then solve: Examples 14.2, 14.3
 :::
+
 
 ## 14.5 Comparison
 

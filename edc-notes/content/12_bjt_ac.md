@@ -143,9 +143,6 @@ $$\boxed{A_v=\frac{V_o}{V_i}=-\frac{r_o\parallel R_C}{r_e}}\ \xrightarrow{r_o\ge
 **What it means:** the amplifier makes the signal about 200 times larger and flips it upside-down; its input resistance is low (540 Ω), so it loads the source noticeably.
 :::
 
-::: watch
-@yt 1YCSoDQSBiU | re Model (Fixed-Bias Configuration) / Part 3 | Neso Academy | English | length not checked | video 25 of 43, for §18.3 CE fixed-bias configuration
-:::
 
 ## 18.4 CE self-bias (emitter-bias) configuration
 
@@ -310,6 +307,10 @@ Self-bias (class p. 54 sketch): with the bypass capacitor it reduces to the same
 **Answer:** $Z_i=1.49\ \text{k}\Omega$; $Z_o=2.11\ \text{k}\Omega$; $A_v\approx-147$ ($-140$ exact); $A_i=100$.
 :::
 
+::: watch
+@yt N5YIsvY5uBM | 4. h - Parameters Equivalent Circuit Model / π Model in Hindi / Tech Gurukul by Dinesh Arya | Tech Gurukul | Hindi | length not checked | Fast-track 25 of 35 · covers §18.1, 18.9 small-signal, h-parameter model · then solve: Example 18.7
+:::
+
 ## 18.10 Every CE circuit with the $h$-parameter model (class notes 19-10-26)
 
 *Class notes EDC 19-10-26, pp. 1–6.* Your class redid every circuit of §18.3–18.7 with the **hybrid model**. The method never changes:
@@ -450,8 +451,9 @@ The last line on p. 7 reads $A_v\approx-h_{fe}(R_{E2}\parallel R_2)/h_{ie}$. It 
 :::
 
 ::: watch
-@yt DgJIvWnYHhA | 8. Approximate Analysis of CE Amplifier using h-parameter in Hindi by Dinesh Arya | Tech Gurukul | Hindi | length not checked | video 26 of 43, for §18.10 Every CE circuit with the h-parameter model (class notes 19-10-26)
+@yt DgJIvWnYHhA | 8. Approximate Analysis of CE Amplifier using h-parameter in Hindi by Dinesh Arya | Tech Gurukul | Hindi | length not checked | Fast-track 26 of 35 · covers §18.10 CE analysis with h-parameters · then solve: Examples 18.1, 18.3, 18.8, 18.9
 :::
+
 
 ## 18.11 Summary of amplifier behaviour
 

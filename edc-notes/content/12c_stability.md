@@ -119,8 +119,9 @@ $$S'=\frac{\partial I_C}{\partial V_{BE}}=\frac{-\beta}{R_{Th}+(\beta+1)R_E},\qq
 $S'$ is negative: $V_{BE}$ *falls* with temperature, so $\Delta I_C=S'\Delta V_{BE}$ is positive. For fixed bias $S'=-\beta/R_B$.
 
 ::: watch
-@yt SEPCrdizWlU | 16. Stability Factor for Voltage Divider Biasing Method / Biasing Circuits in Hindi by Dinesh Arya | Tech Gurukul | Hindi | length not checked | video 28 of 43, for §20.3 S for each bias circuit (class pp. 2–4)
+@yt SEPCrdizWlU | 16. Stability Factor for Voltage Divider Biasing Method / Biasing Circuits in Hindi by Dinesh Arya | Tech Gurukul | Hindi | length not checked | Fast-track 28 of 35 · covers §20.1–20.4 stability factor S · then solve: Examples 20.1–20.3
 :::
+
 
 ## 20.4 Worked problems from the class
 
@@ -213,8 +214,9 @@ $$\boxed{V_{CE}<\frac{V_{CC}}{2}\ \Rightarrow\ \text{self-protecting against the
 :::
 
 ::: watch
-@yt WkQlKNfb6Sc | Lec-55 Introduction to Thermal Runaway of Transistor / A E / R K Classes / Hindi / | R K Classes | Hindi | length not checked | video 29 of 43, for §20.5 Thermal runaway and thermal stability (class p. 24)
+@yt WkQlKNfb6Sc | Lec-55 Introduction to Thermal Runaway of Transistor / A E / R K Classes / Hindi / | R K Classes | Hindi | length not checked | Fast-track 29 of 35 · covers §20.5 thermal runaway · then solve: Example 20.4
 :::
+
 
 ## 20.6 Bias compensation (class p. 24; slides)
 

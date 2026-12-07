@@ -38,8 +38,9 @@ The slide says LEDs use "phosphorus and arsenic instead of germanium and silicon
 :::
 
 ::: watch
-@yt tPFI2_PdCYA | 🔴 LIGHT EMITTING DIODE or LED - Working Principle explained in HINDI | EduPoint | Hindi | length not checked | video 9 of 43, for §6.1 Principle
+@yt tPFI2_PdCYA | 🔴 LIGHT EMITTING DIODE or LED - Working Principle explained in HINDI | EduPoint | Hindi | length not checked | Fast-track 11 of 35 · covers Ch 6 LED · then solve: Examples 6.1–6.3
 :::
+
 
 ## 6.2 Colours, wavelengths and materials (your slide)
 
@@ -192,8 +193,9 @@ Three ways to use it (from the slide):
 {{fig p_photodiode_iv|Photodiode characteristics: reverse current rises with light level; with no bias the device becomes a voltage source (solar-cell mode).|72}}
 
 ::: watch
-@yt NbUs124fVdQ | Photodiode in Hindi / Types construction working / Photoconductive cell and Photovoltaic cell | Electronics for You | Hindi | length not checked | video 10 of 43, for §7.2 Operation
+@yt NbUs124fVdQ | Photodiode in Hindi / Types construction working / Photoconductive cell and Photovoltaic cell | Electronics for You | Hindi | length not checked | Fast-track 12 of 35 · covers Ch 7 photodiode · then solve: Example 7.1
 :::
+
 
 ## 7.3 Construction (from the slide)
 

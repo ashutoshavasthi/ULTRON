@@ -180,8 +180,9 @@ The quadratic always has two roots. Keep the one with $V_P\le V_{GS}\le0$ (n-JFE
 :::
 
 ::: watch
-@yt ccyl1KVKy6E | Numericals on JFET DC Biasing / Fixed Bias JFET / Self Bias JFET/ Voltage Divider Bias JFET | Hari Mohan Rai | Hindi | length not checked | video 33 of 43, for §23.6 Summary
+@yt ccyl1KVKy6E | Numericals on JFET DC Biasing / Fixed Bias JFET / Self Bias JFET/ Voltage Divider Bias JFET | Hari Mohan Rai | Hindi | length not checked | Fast-track 31 of 35 · covers Ch 23 JFET fixed, self, divider bias · then solve: Examples 23.1, 23.2, 23.4
 :::
+
 
 ## 23.7 Practice
 

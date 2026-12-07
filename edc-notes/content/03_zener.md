@@ -47,6 +47,10 @@ Your pressure cooker has a **safety valve**: when the pressure gets too high the
 * **$I_{ZK}$ (knee / break-over current):** the minimum current that must be kept flowing; below it regulation is lost.
 * **$I_{ZM}$:** the maximum current; above it the diode is damaged by heat.
 
+::: watch
+@yt rxNNGzU0Poc | Lec: 15  What is Zener Diode in Hindi? / Structure, Working, Characteristics, & Applications . | Quick Learn | Hindi | length not checked | Fast-track 7 of 35 · covers §3.1–3.4, 3.6 Zener diode · then solve: (theory)
+:::
+
 ## 3.3 Two mechanisms
 
 * **Zener effect:** a strong electric field across a very thin junction directly breaks covalent bonds and frees electrons. Dominates for breakdown **below about 6 V**.
@@ -115,8 +119,9 @@ $$I_S=\frac{V_{in}-V_Z}{R_S},\qquad I_L=\frac{V_Z}{R_L},\qquad I_Z=I_S-I_L$$
 :::
 
 ::: watch
-@yt RkVx2i_i6Go | Zener diode as shunt regulator Numericals /  Electronics Engineering by Raj Kumar Thenua [Hindi] | Learn By Watch Electronics | Hindi | length not checked | video 6 of 43, for §3.5 The Zener voltage regulator
+@yt RkVx2i_i6Go | Zener diode as shunt regulator Numericals /  Electronics Engineering by Raj Kumar Thenua [Hindi] | Learn By Watch Electronics | Hindi | length not checked | Fast-track 8 of 35 · covers §3.5 Zener regulator · then solve: Examples 3.1, 3.2
 :::
+
 
 ## 3.6 Applications (from the slides)
 

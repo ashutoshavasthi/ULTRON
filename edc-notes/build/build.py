@@ -166,7 +166,7 @@ def videos(raw, keep, store):
         if not m:
             out.append(ln); continue
         vid, title, ch, lang, length, note = [html.escape(_unmath(x or "", store)) for x in m.groups()]
-        rows.append((chap, sec, vid, title, ch, lang, length))
+        rows.append((chap, sec, vid, title, ch, lang, length, note))
         card = (f'<a class="yt" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">'
                 f'<span class="yt-p">▶</span><span class="yt-b"><span class="yt-t">{title}</span>'
                 f'<span class="yt-m">{ch} · {lang} · {length}</span>' + (f'<span class="yt-n">{note}</span>' if note else "") + '</span></a>')
@@ -174,12 +174,18 @@ def videos(raw, keep, store):
     raw = "\n".join(out)
     if rows:
         tab = ["## 30.5 Video index", "",
-               f"All {len(rows)} videos in these notes, in course order. Every link was checked to exist, and the title and channel shown are exactly what YouTube reports. Video lengths could not be checked automatically, so each card says ‘length not checked’; there is one per topic (Hindi first), 43 in all, chosen so every chapter is covered in about 10 hours; see the 10-hour plan on the start page. They need an internet connection (the rest of this file works offline).", "",
+               f"All {len(rows)} videos in these notes, in course order. Every link was checked to exist, and the title and channel shown are exactly what YouTube reports. Video lengths could not be checked automatically, so each card says ‘length not checked’; they are the fast-track list from the start page: one per topic, Hindi first, about 4–5 hours in all. They need an internet connection (the rest of this file works offline).", "",
                "| Chapter | Section | Video | Channel | Language | Length |", "|---|---|---|---|---|---|"]
-        for chap_, sec_, vid, title, ch, lang, length in rows:
+        for chap_, sec_, vid, title, ch, lang, length, _n in rows:
             cshort = re.sub(r"^Chapter (\w+):.*", r"\1", chap_)
             sshort = re.sub(r"^(\d+\.\d+).*", r"\1", sec_) if re.match(r"^\d+\.\d+", sec_) else (sec_ or "intro")
             tab.append(f'| {cshort} | {sshort.replace("|", "/")} | <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">{title}</a> | {ch} | {lang} | {length} |')
+        ft = ["| # | Watch this | Channel | Covers | Then solve |", "|---|---|---|---|---|"]
+        for k, (chap_, sec_, vid, title, ch, lang, length, note) in enumerate(rows, 1):
+            m2 = re.search(r"covers (.*?) · then solve: (.*)$", html.unescape(note))
+            cov, sol = (html.escape(m2.group(1)), html.escape(m2.group(2))) if m2 else ("", "")
+            ft.append(f'| {k} | <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">{title}</a> ({lang}) | {ch} | {cov} | {sol} |')
+        raw = raw.replace("<!--FASTTRACK-->", "\n" + "\n".join(ft) + "\n", 1)
         marker = "\n# Chapter T:"
         i = raw.find(marker)
         block = "\n" + "\n".join(tab) + "\n"

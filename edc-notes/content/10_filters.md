@@ -133,8 +133,9 @@ $$\boxed{\gamma=\frac{1}{4\sqrt3\,fCR_L}}\ \text{(full-wave)}\qquad f=50\text{ H
 :::
 
 ::: watch
-@yt cMFYpnAG6HY | RECTIFIER with CAPACITOR FILTER // Semiconductor - 13 // in HINDI | EduPoint | Hindi | length not checked | video 20 of 43, for §15.4 Shunt capacitor filter (C filter)
+@yt cMFYpnAG6HY | RECTIFIER with CAPACITOR FILTER // Semiconductor - 13 // in HINDI | EduPoint | Hindi | length not checked | Fast-track 19 of 35 · covers §15.1–15.4 capacitor filter · then solve: Example 15.2
 :::
+
 
 ## 15.5 L-section (choke-input, LC) filter
 
@@ -191,8 +192,9 @@ $$V_{dc}=V_m-\frac{I_{dc}}{4fC_1}-I_{dc}(R_S+R_f+R_{choke}).$$
 :::
 
 ::: watch
-@yt Ek9ocSmRCDA | pi section filter in hindi / capacitor input lc filter in hindi / pi section filter ripple factor | vks physics academy | Hindi | length not checked | video 21 of 43, for §15.6 Capacitor-input (π-section, CLC) filter
+@yt RQVoeU5cUtQ | 25. Inductor Filter in Hindi / Choke Input Filter / 𝝅 Filter / T Filter | Tech Gurukul | Hindi | length not checked | Fast-track 20 of 35 · covers §15.3, 15.5–15.7 L, LC, π filters · then solve: Examples 15.1, 15.3, 15.4
 :::
+
 
 ## 15.7 Comparison
 

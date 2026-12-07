@@ -46,8 +46,9 @@ $$I_D=I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2\qquad(V_{GS}\text{ may be posit
 **p-channel D-MOSFET:** n-substrate, p-channel; all polarities and current directions reversed.
 
 ::: watch
-@yt 9LE-Bl5XBYo | Depletion type Mosfet (D-MOSFET) // in hindi | True Point | Hindi | length not checked | video 34 of 43, for §24.1 Depletion-type MOSFET
+@yt mVU-n1dXEPw | Depletion Type MOSFET(Depletion Enhancement MOSFET)  in Hindi | Learning Electronics | Hindi | length not checked | Fast-track 32 of 35 · covers §24.1 depletion MOSFET · then solve: Examples 24.2–24.4
 :::
+
 
 ## 24.2 Enhancement-type MOSFET
 
@@ -97,8 +98,9 @@ The E-MOSFET works **only in the enhancement mode**: $V_{GS}$ is always positive
 | Biasing | fixed, self, divider | self, divider, zero bias | feedback, divider |
 
 ::: watch
-@yt YoFiusyZ1Ug | Enhancement type MOSFET (E-MOSFET) // in hindi | True Point | Hindi | length not checked | video 35 of 43, for §24.2 Enhancement-type MOSFET
+@yt YoFiusyZ1Ug | Enhancement type MOSFET (E-MOSFET) // in hindi | True Point | Hindi | length not checked | Fast-track 33 of 35 · covers §24.2 enhancement MOSFET · then solve: Examples 24.1, 24.5, 24.7
 :::
+
 
 ## 24.3 Handling MOSFETs (slides)
 
@@ -129,9 +131,6 @@ The SiO₂ layer is only nanometres thick. A static charge on a finger (thousand
 
 {{fig p_cmos_vtc|CMOS inverter transfer curve: the output snaps from 5 V to 0 V around $V_i\approx V_{SS}/2$.|60}}
 
-::: watch
-@yt 3B_YcPG3GKI | CMOS inverter transfer characteristics (Hindi) | LEARN AND GROW | Hindi | length not checked | video 36 of 43, for §24.4 CMOS (slides; class p. 16)
-:::
 
 ## 24.5 FET configurations (class p. 16)
 
@@ -247,9 +246,6 @@ The slide titled "Q-point for the E-MOSFET **Fixed** Bias" shows the **feedback*
 JFET and D-MOSFET → Shockley, $I_{DSS}$ and $V_P$. E-MOSFET → $k(V_{GS}-V_T)^2$. For the E-MOSFET reject any root with $V_{GS}<V_T$; for the D-MOSFET a positive $V_{GS}$ is allowed.
 :::
 
-::: watch
-@yt Ae8L9-WOiVE | MOSFET Biasing : Enhancement Type MOSFET Biasing Explained | ALL ABOUT ELECTRONICS | English | length not checked | video 37 of 43, for §24.7 Biasing the E-MOSFET (slides pp. 34–42)
-:::
 
 ## 24.8 Practice
 

@@ -119,8 +119,9 @@ $r_{b'c}$ (MΩ) is so large it is normally **ignored**, and $r_{ce}$ is often ig
 :::
 
 ::: watch
-@yt iTIQ93dogFE | Lec-80 Introduction to Hybrid-π Model of BJT with Parameters / A E  / R K Classes / Hindi / | R K Classes | Hindi | length not checked | video 27 of 43, for §19.4 The high-frequency hybrid-π (Giacoletto) model
+@yt iTIQ93dogFE | Lec-80 Introduction to Hybrid-π Model of BJT with Parameters / A E  / R K Classes / Hindi / | R K Classes | Hindi | length not checked | Fast-track 27 of 35 · covers Ch 19 hybrid-π model · then solve: Examples 19.1, 19.2
 :::
+
 
 ## 19.5 Getting the hybrid-π parameters from the $h$-parameters
 

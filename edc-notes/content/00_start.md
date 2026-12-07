@@ -6,6 +6,21 @@
 
 # Start here {.first}
 
+## Fast track: 35 videos first (about 4–5 hours), then examples, then theory
+
+::: remember The fast-track order
+1. **Watch** the 35 videos below in order (Hindi first). They cover almost the whole syllabus. Watch at 1.5× and pause only to copy a formula or a circuit.
+2. **Solve** the examples in the last column. Each is worked step by step in that chapter (green boxes): try it first, then compare. Then take the mock exam (Chapter 29), timed.
+3. **Read the theory** chapter by chapter. Start with the words, kid and formula boxes in each chapter, then the derivations. Keep the formula sheet (Chapter 28) open.
+
+**Not in the videos, so read these in the notes:** DIAC (§9.2), Darlington pair and current mirror (Ch. 21), CMOS (§24.4), the $r_e$-model circuits (§18.2–18.8), source follower and common gate (§25.5–25.6), bias compensation (§20.6), Miller effect (§26.3), and the lab (Ch. 27). They are short.
+
+Video lengths could not be checked automatically (YouTube blocks it). These are single-topic lectures; the 4–5 hour total is an estimate of about 8 minutes each at 1.5×. Every link was checked to exist, and each title and channel is exactly what YouTube reports. You need internet for the videos; the notes work offline. Each video also appears as a ▶ card at the end of its section.
+:::
+
+<!--FASTTRACK-->
+
+
 ::: kid How these notes work
 Each chapter is built the same way, so you always know where you are:
 
@@ -84,27 +99,6 @@ Do not worry if some symbols are new: Chapter 0 explains every one.
 6. **Day 6:** Ch. 22–25 (FETs): Shockley's equation, the bias lines, then the ac formulas.
 7. **Day 7:** Ch. 26 (frequency response) and Ch. 27 (lab, viva answers).
 8. **Last day:** Ch. 28 (formula sheet) and Ch. 29 (mock exam, Parts A–D), timed.
-:::
-
-## The 10-hour full-course plan (43 videos)
-
-::: remember Only 10 hours, but every topic? Do exactly this
-**Full coverage:** every chapter from 1 to 27 has at least one ▶ video in a **Watch** box at the end of its section, and the notes cover every topic in the syllabus. **Speed:** watch at 1.5× and read only the **words**, **kid**, **formula** and **remember** boxes, the figures and **one** worked example per hour. Leave the long derivations, extra examples and practice questions for revision if time is left.
-
-| Hour | Chapters | Videos | Do this one example |
-|---|---|---|---|
-| 1 | 1–2 Semiconductors, PN diode | 1–5: doping, drift/diffusion, V–I curve, diode equation, breakdown | Example 2.3 (silicon diode current) |
-| 2 | 3–7 Zener, tunnel, varactor, LED, photodiode | 6–10 | Example 3.1 (choosing $R_S$) |
-| 3 | 8–13 SCR, TRIAC, DIAC, UJT, Fermi level, junction | 11–17 | §10.5 oscillator frequency; learn each device's curve shape |
-| 4 | 14–15 Rectifiers, filters | 18–21: half-wave analysis, bridge, capacitor filter, π filter | one problem from §14.6, then table §15.7 |
-| 5 | 16–17 BJT DC | 22–24: load line, fixed bias, divider bias | Example 17.4 (divider bias) |
-| 6 | 18–19 BJT AC, hybrid-π | 25–27: $r_e$ model, $h$-parameter CE, hybrid-π | summary table §18.11 |
-| 7 | 20–21 Stability, Darlington | 28–30: $S$ for divider bias, thermal runaway, Darlington | Example 20.1 |
-| 8 | 22–24 JFET, bias, MOSFET, CMOS | 31–37 | Example 23.1 (fixed bias) |
-| 9 | 25–27 FET ac, frequency response, lab | 38–43: CS amplifier, source follower, low frequency, Miller, high frequency, CE characteristics | Example 26.1 |
-| 10 | 28–29 | none | Formula sheet (Ch. 28), then Mock Part A + one Part B/D question, timed |
-
-Video lengths could not be checked automatically. Most are single-topic lectures of roughly 5–20 minutes, so 43 videos at 1.5× take about 5–6 hours, which leaves about 4 hours for reading. If one runs long, jump to its worked example. If you fall behind, read that hour's boxes and skip its videos: the notes alone cover the full syllabus.
 :::
 
 ::: flag Read once

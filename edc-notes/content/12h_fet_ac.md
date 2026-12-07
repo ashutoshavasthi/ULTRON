@@ -62,8 +62,9 @@ The minus sign is a **180° phase shift**, as in the CE amplifier. The class als
 :::
 
 ::: watch
-@yt Sp2HC47Amgc | JFET Amplifiers - 02 Common Source Amp Configurations | ElectronX Lab | English | length not checked | video 38 of 43, for §25.2 Common-source fixed bias (class p. 18)
+@yt U6VAddfioh8 | FET Small signal model / FET amplifier Analysis_Part01 / FET Common Source Amplifier | Electronic Devices & Circuits | language not checked | length not checked | Fast-track 34 of 35 · covers §25.1–25.4 FET small-signal, CS amplifier · then solve: Examples 25.1–25.3
 :::
+
 
 ## 25.3 Common-source self-bias (class p. 19)
 
@@ -134,9 +135,6 @@ $$A_v=\frac{g_m(r_d\parallel R_S)}{1+g_m(r_d\parallel R_S)}\ (<1,\ \text{in phas
 **Answer:** $A_v=0.82$, $Z_i=1$ MΩ, $Z_o=373\ \Omega$: a buffer, like the emitter follower.
 :::
 
-::: watch
-@yt dTjFiXTwgRo | JFET Amplifiers - 03 Common Drain Amp Configuration | ElectronX Lab | English | length not checked | video 39 of 43, for §25.5 Source follower (common drain) extra
-:::
 
 ## 25.6 Common gate <span class="tag">extra</span>
 

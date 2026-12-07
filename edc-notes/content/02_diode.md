@@ -63,6 +63,10 @@ Diodes are classed by how much forward current they can carry: about 100 mA (low
 Forward bias = **positive to anode (P)**. Reverse bias = **positive to cathode (N)**. In exam circuits the battery is often drawn "upside-down": always check the polarity first, then decide ON or OFF.
 :::
 
+::: watch
+@yt mV41CMWonN4 | Semiconductor Physics #6 PN Junction & PN Junction Biasing /Potential Barrier/ Depletion Layer/Hindi | engineering classes | Hindi | length not checked | Fast-track 3 of 35 · covers §1.5, 2.1–2.2 and Ch 13 junction, barrier, biasing · then solve: Examples 13.1, 13.2
+:::
+
 ## 2.3 The V–I characteristic
 
 {{fig p_diode_iv|Forward (mA scale) and reverse (µA scale) characteristics. The scales are different on purpose.|95}}
@@ -82,8 +86,9 @@ The slides say **0.7 V / 0.3 V** (the knee on the V–I curve) and, in the capac
 :::
 
 ::: watch
-@yt FgpCNPVpJHo | Forward Biased PN Junction Diode with VI Characteristic Curve in Hindi | Easy Engineering Classes | Hindi | length not checked | video 3 of 43, for §2.3 The V–I characteristic
+@yt IsOyIAkLuTo | V-I Characteristics of PN junction diode , Static and dynamic resistance of diode in  Hindi | Learning Electronics | Hindi | length not checked | Fast-track 4 of 35 · covers §2.3, 2.6 V–I curve, static/dynamic resistance · then solve: Example 2.6
 :::
+
 
 ## 2.4 The diode current equation
 
@@ -163,8 +168,9 @@ Picture a hill (the barrier). Carriers get over it only if they have enough ener
 :::
 
 ::: watch
-@yt O7DBedSN0TA | Solved Numerical Problems on Diode Current Equation in Hindi | Easy Engineering Classes | Hindi | length not checked | video 4 of 43, for §2.4 The diode current equation
+@yt O7DBedSN0TA | Solved Numerical Problems on Diode Current Equation in Hindi | Easy Engineering Classes | Hindi | length not checked | Fast-track 5 of 35 · covers §2.4–2.5 diode equation, temperature · then solve: Examples 2.1–2.5
 :::
+
 
 ## 2.5 Effect of temperature
 
@@ -332,8 +338,9 @@ At low reverse voltages the Zener mechanism is more important; at higher voltage
 :::
 
 ::: watch
-@yt vSlU5FxStcU | Avalanche Breakdown & Zener Breakdown Effect in Hindi / Difference b/w Avalanche & Zener Breakdown | Quick Learn | Hindi | length not checked | video 5 of 43, for §2.10 Breakdown
+@yt vSlU5FxStcU | Avalanche Breakdown & Zener Breakdown Effect in Hindi / Difference b/w Avalanche & Zener Breakdown | Quick Learn | Hindi | length not checked | Fast-track 6 of 35 · covers §2.10, 3.3 avalanche vs Zener breakdown · then solve: Examples 2.7–2.11 (models, capacitance, ratings)
 :::
+
 
 ## 2.11 Applications listed in your slides
 

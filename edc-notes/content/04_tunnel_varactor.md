@@ -85,8 +85,9 @@ Roll a ball at a hill. Normally it needs enough energy to go **over** the hill. 
 * **Negative resistance $-R_n$** in parallel with $C$.
 
 ::: watch
-@yt q7ZLGYGu8ng | Lec-42 Tunnel Diode- Symbol, Working, Equivalent Circuit, Characteristics, Application/EDC / Hindi / | R K Classes | Hindi | length not checked | video 7 of 43, for §4.4 Equivalent circuit
+@yt q7ZLGYGu8ng | Lec-42 Tunnel Diode- Symbol, Working, Equivalent Circuit, Characteristics, Application/EDC / Hindi / | R K Classes | Hindi | length not checked | Fast-track 9 of 35 · covers Ch 4 tunnel diode · then solve: Example 4.1
 :::
+
 
 ## 4.5 Applications, advantages, disadvantages
 
@@ -177,8 +178,9 @@ $$C=\frac{\varepsilon A}{d}$$
 * Equivalent circuit: a variable capacitor $C_T$ in series with a small resistance $R_S$.
 
 ::: watch
-@yt UEETkaFEyRM | Lec 38 Varactor Diode-Symbol, Working, Characteristics,Equivalent Circuit,  Applications / EDC / | R K Classes | Hindi | length not checked | video 8 of 43, for §5.2 Operation
+@yt UEETkaFEyRM | Lec 38 Varactor Diode-Symbol, Working, Characteristics,Equivalent Circuit,  Applications / EDC / | R K Classes | Hindi | length not checked | Fast-track 10 of 35 · covers Ch 5 varactor · then solve: Example 5.1
 :::
+
 
 ## 5.3 Applications
 
