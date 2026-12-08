@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDC Exam Quick Guide: BJT, Stability, h-parameters, FET</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:900px;margin:auto;padding:16px;line-height:1.55;color:#1d2433;background:#fafbfc}
+h1{font-size:26px;margin:4px 0}h2{margin-top:34px;padding:8px 12px;background:#1f4fbf;color:#fff;border-radius:8px;font-size:21px}
+h3{margin:20px 0 6px;color:#1f4fbf}
+.rule{background:#eaf2ff;border-left:5px solid #1f4fbf;padding:10px 14px;border-radius:6px;margin:10px 0}
+.ex{background:#eafaf0;border-left:5px solid #1b9a4b;padding:10px 14px;border-radius:6px;margin:10px 0}
+.trap{background:#fff1f0;border-left:5px solid #d93025;padding:10px 14px;border-radius:6px;margin:10px 0}
+.hook{background:#fff8dc;border:2px dashed #e0a800;padding:10px 14px;border-radius:8px;margin:12px 0;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}td,th{border:1px solid #cfd6e4;padding:6px 8px;text-align:left}th{background:#e3e9f5}
+.f{font-family:Consolas,Menlo,monospace;background:#fff;border:1px solid #d5dbe8;padding:1px 6px;border-radius:4px;white-space:nowrap}
+ol li,ul li{margin:3px 0}svg{display:block;margin:8px auto;max-width:100%}
+nav a{display:inline-block;margin:3px 6px 3px 0;padding:4px 10px;background:#e3e9f5;border-radius:14px;text-decoration:none;color:#1f4fbf;font-size:14px}
+.step{display:inline-block;background:#1f4fbf;color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-weight:700;margin-right:6px}
+small{color:#566}
+</style></head><body>
+<h1>EDC Exam Quick Guide</h1>
+<small>BJT DC → BJT AC → Thermal stability → h-parameters → FET &amp; MOSFET. Blue = rule, green = worked example, red = trap, yellow = memorise.</small>
+<nav><a href="#dc">1 BJT DC</a><a href="#ac">2 BJT AC</a><a href="#th">3 Thermal stability</a><a href="#h">4 h-parameters</a><a href="#fet">5 FET / MOSFET</a><a href="#last">Last-minute list</a></nav>
+
+<!-- ================= 1 ================= -->
+<h2 id="dc">1. BJT DC biasing: where the transistor sits</h2>
+<svg width="420" height="170" viewBox="0 0 420 170">
+ <line x1="60" y1="85" x2="150" y2="85" stroke="#000" stroke-width="2"/><line x1="150" y1="50" x2="150" y2="120" stroke="#000" stroke-width="4"/>
+ <line x1="150" y1="70" x2="210" y2="30" stroke="#000" stroke-width="2"/><line x1="150" y1="100" x2="210" y2="140" stroke="#000" stroke-width="2"/>
+ <polygon points="210,140 196,138 203,127" fill="#000"/>
+ <text x="20" y="90" font-size="16">B</text><text x="215" y="30" font-size="16">C</text><text x="215" y="150" font-size="16">E</text>
+ <text x="70" y="75" font-size="14" fill="#1f4fbf">I_B (small)</text><text x="230" y="55" font-size="14" fill="#1f4fbf">I_C = β·I_B</text>
+ <text x="230" y="125" font-size="14" fill="#1f4fbf">I_E = (β+1)·I_B</text><text x="230" y="90" font-size="14" fill="#d93025">V_BE = 0.7 V</text>
+</svg>
+<div class="rule"><b>Master rule.</b> Write KVL around the base loop. A resistor in the emitter looks <b>(β+1) times bigger</b> from the base:<br>
+<span class="f">I_B = (V_source − 0.7) / (R_base + (β+1)·R_E)</span><br>Then <span class="f">I_C = β·I_B</span> and <span class="f">V_CE = V_CC − I_C(R_C + R_E)</span>.</div>
+<table><tr><th>Circuit</th><th>V_source</th><th>R_base</th><th>Stability</th></tr>
+<tr><td>Fixed bias</td><td>V_CC</td><td>R_B (and R_E = 0)</td><td>worst</td></tr>
+<tr><td>Emitter (self) bias</td><td>V_CC</td><td>R_B</td><td>good</td></tr>
+<tr><td>Voltage divider</td><td>E_Th = V_CC·R₂/(R₁+R₂)</td><td>R_Th = R₁∥R₂</td><td><b>best</b></td></tr>
+<tr><td>Collector feedback</td><td>V_CC</td><td>R_F, with β(R_C+R_E) in the denominator</td><td>good</td></tr></table>
+<div class="rule"><b>Divider, quick method</b> (allowed when β·R_E ≥ 10·R₂): <span class="step">1</span>V_B = V_CC·R₂/(R₁+R₂) <span class="step">2</span>V_E = V_B − 0.7 <span class="step">3</span>I_E = V_E/R_E ≈ I_C <span class="step">4</span>V_CE = V_CC − I_C(R_C+R_E)</div>
+<svg width="360" height="190" viewBox="0 0 360 190"><line x1="40" y1="160" x2="330" y2="160" stroke="#000"/><line x1="40" y1="160" x2="40" y2="15" stroke="#000"/>
+ <line x1="40" y1="30" x2="300" y2="160" stroke="#1f4fbf" stroke-width="3"/><circle cx="170" cy="95" r="7" fill="#d93025"/>
+ <text x="180" y="92" font-size="14">Q-point (middle is best)</text><text x="46" y="26" font-size="13">I_C(sat) = V_CC/(R_C+R_E)</text>
+ <text x="270" y="178" font-size="13">V_CC</text><text x="320" y="178" font-size="13">V_CE</text><text x="5" y="20" font-size="13">I_C</text></svg>
+<div class="ex"><b>Example 1 (fixed bias).</b> V_CC = 12 V, R_B = 240 kΩ, R_C = 2.2 kΩ, β = 50.<br>
+I_B = (12 − 0.7)/240k = <b>47.1 µA</b> → I_C = 50 × 47.1 µA = <b>2.35 mA</b> → V_CE = 12 − 2.35 m × 2.2 k = <b>6.82 V</b>.</div>
+<div class="ex"><b>Example 2 (voltage divider).</b> V_CC = 18 V, R₁ = 39 kΩ, R₂ = 8.2 kΩ, R_C = 3.3 kΩ, R_E = 1 kΩ, β = 120. Check: βR_E = 120 k ≥ 10R₂ = 82 k, so the quick method is allowed.<br>
+V_B = 18 × 8.2/47.2 = <b>3.13 V</b> → V_E = <b>2.43 V</b> → I_C ≈ I_E = 2.43 mA → V_CE = 18 − 2.43 m × 4.3 k = <b>7.55 V</b>.</div>
+<div class="trap">If V_CE comes out ≤ 0, or I_C &gt; I_C(sat), the transistor is <b>saturated</b>. Use I_C = I_C(sat) and V_CE ≈ 0.</div>
+
+<!-- ================= 2 ================= -->
+<h2 id="ac">2. BJT AC analysis: how much the signal grows</h2>
+<div class="rule"><b>One recipe for every configuration</b> (you do not memorise circuits):<br>
+<span class="step">1</span><b>DC first</b>: find I_E, then <span class="f">r_e = 26 mV / I_E</span><br>
+<span class="step">2</span><b>AC picture</b>: every capacitor becomes a wire, and V_CC becomes ground<br>
+<span class="step">3</span><b>Swap the transistor</b> for βr_e between B and E, plus a current source β·I_b at C<br>
+<span class="step">4</span>Apply the <b>3 rules</b> below</div>
+<svg width="460" height="150" viewBox="0 0 460 150">
+ <text x="10" y="80" font-size="16">B ●</text><line x1="40" y1="75" x2="80" y2="75" stroke="#000" stroke-width="2"/>
+ <rect x="80" y="62" width="80" height="26" fill="#fff" stroke="#000" stroke-width="2"/><text x="100" y="80" font-size="15">β·r_e</text>
+ <line x1="160" y1="75" x2="200" y2="75" stroke="#000" stroke-width="2"/><line x1="200" y1="75" x2="200" y2="130" stroke="#000" stroke-width="2"/>
+ <line x1="200" y1="130" x2="330" y2="130" stroke="#000" stroke-width="2"/><text x="250" y="148" font-size="15">E (common)</text>
+ <line x1="330" y1="20" x2="330" y2="55" stroke="#000" stroke-width="2"/><circle cx="330" cy="75" r="20" fill="#fff" stroke="#000" stroke-width="2"/>
+ <line x1="330" y1="65" x2="330" y2="86" stroke="#000" stroke-width="2"/><polygon points="330,90 324,80 336,80" fill="#000"/>
+ <line x1="330" y1="95" x2="330" y2="130" stroke="#000" stroke-width="2"/><text x="338" y="20" font-size="16">● C</text><text x="358" y="80" font-size="15">β·I_b</text>
+</svg>
+<div class="rule"><b>The 3 rules</b><br>
+<b>Rule 1, input:</b> <span class="f">Z_i = bias resistors ∥ (what the base sees)</span>. The base sees <span class="f">βr_e</span> if R_E is bypassed, or <span class="f">β(r_e + R_E)</span> if it is not.<br>
+<b>Rule 2, gain:</b> <span class="f">A_v = −(R at collector)/(R at emitter)</span>, which gives <span class="f">−R_C/r_e</span> (bypassed) or <span class="f">≈ −R_C/R_E</span> (unbypassed).<br>
+<b>Rule 3, output:</b> <span class="f">Z_o ≈ R_C</span>. The minus sign means the output is inverted (180° phase shift).</div>
+<table><tr><th>Circuit</th><th>Z_i</th><th>A_v</th><th>Z_o</th></tr>
+<tr><td>Fixed bias / R_E bypassed</td><td>R_B ∥ βr_e</td><td>−R_C/r_e</td><td>R_C</td></tr>
+<tr><td>R_E unbypassed</td><td>R_B ∥ β(r_e+R_E)</td><td>≈ −R_C/R_E</td><td>R_C</td></tr>
+<tr><td>Voltage divider</td><td>replace R_B by R₁∥R₂</td><td>same as above</td><td>R_C</td></tr>
+<tr><td>Emitter follower (output at E)</td><td>large: R_B ∥ β(r_e+R_E)</td><td><b>≈ +1</b></td><td>R_E ∥ r_e (tiny)</td></tr>
+<tr><td>Collector feedback (R_F from C to B)</td><td>R_F1 ∥ βr_e</td><td>−(R_F2 ∥ R_C)/r_e</td><td>R_C ∥ R_F2</td></tr></table>
+<div class="ex"><b>Example 3 (AC of Example 1).</b> I_E = (β+1)I_B = 51 × 47.1 µA = 2.40 mA → r_e = 26/2.40 = <b>10.8 Ω</b> → βr_e = <b>541 Ω</b>.<br>
+Z_i = 240 k ∥ 541 Ω ≈ <b>540 Ω</b>; A_v = −2200/10.8 ≈ <b>−203</b>; Z_o ≈ <b>2.2 kΩ</b>.</div>
+<div class="ex"><b>Example 4 (AC of Example 2).</b> r_e = 26/2.43 = <b>10.7 Ω</b>, βr_e = 1.28 kΩ, R₁∥R₂ = 6.78 kΩ.<br>
+<b>R_E bypassed:</b> Z_i = 6.78 k ∥ 1.28 k = <b>1.08 kΩ</b>, A_v = −3300/10.7 = <b>−308</b>.<br>
+<b>R_E unbypassed:</b> Z_b = 120 × (10.7 + 1000) = 121 kΩ, Z_i = 6.78 k ∥ 121 k = <b>6.42 kΩ</b>, A_v = −3300/1010.7 = <b>−3.27</b>.<br>
+<small>Leaving R_E unbypassed lowers the gain but makes it steady, and Z_i goes up.</small></div>
+
+<!-- ================= 3 ================= -->
+<h2 id="th">3. Thermal stability: general rules</h2>
+<table><tr><th>When temperature rises…</th><th>by how much</th><th>effect on I_C</th></tr>
+<tr><td>I_CO (leakage current)</td><td><b>doubles every 10 °C</b> (about 7 %/°C)</td><td>↑</td></tr>
+<tr><td>V_BE</td><td><b>falls 2.5 mV/°C</b></td><td>↑</td></tr><tr><td>β</td><td>rises</td><td>↑</td></tr></table>
+<svg width="460" height="170" viewBox="0 0 460 170"><g font-size="15" text-anchor="middle">
+ <rect x="170" y="10" width="120" height="34" rx="8" fill="#ffe1df" stroke="#d93025"/><text x="230" y="32">I_C ↑</text>
+ <rect x="320" y="70" width="130" height="34" rx="8" fill="#ffe1df" stroke="#d93025"/><text x="385" y="92">heat P_C ↑</text>
+ <rect x="170" y="126" width="120" height="34" rx="8" fill="#ffe1df" stroke="#d93025"/><text x="230" y="148">T_j ↑</text>
+ <rect x="10" y="70" width="130" height="34" rx="8" fill="#ffe1df" stroke="#d93025"/><text x="75" y="92">I_CO ↑</text>
+ <path d="M290 30 L370 68" stroke="#000" fill="none" marker-end="url(#a)"/><path d="M370 106 L290 140" stroke="#000" fill="none" marker-end="url(#a)"/>
+ <path d="M170 143 L80 106" stroke="#000" fill="none" marker-end="url(#a)"/><path d="M80 68 L170 30" stroke="#000" fill="none" marker-end="url(#a)"/>
+ <text x="230" y="95" fill="#d93025" font-weight="700">THERMAL RUNAWAY</text></g>
+ <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z"/></marker></defs></svg>
+<div class="rule"><b>Stability factor</b> <span class="f">S = ΔI_C / ΔI_CO</span>. <b>A smaller S is better</b>, and S always lies in the range <span class="f">1 ≤ S ≤ β+1</span>.<br>
+General form: <span class="f">ΔI_C = S·ΔI_CO + S′·ΔV_BE + S″·Δβ</span>.<br>
+Master formula: <span class="f">S = (β+1) / (1 + β·R_X/(R_X + R_B))</span>, where R_X is the feedback resistor.</div>
+<table><tr><th>Circuit</th><th>S</th><th>Verdict</th></tr>
+<tr><td>Fixed bias</td><td><b>1 + β</b></td><td>worst (no feedback)</td></tr>
+<tr><td>Collector feedback</td><td>(β+1)/(1 + β·R_C/(R_C+R_B))</td><td>better</td></tr>
+<tr><td>Emitter / voltage divider</td><td>(β+1)/(1 + β·R_E/(R_E+R_Th))</td><td><b>best</b></td></tr></table>
+<div class="ex"><b>Example 5.</b> Fixed bias with β = 100 gives S = <b>101</b>.<br>
+Divider of Example 2 (R_Th = 6.78 k, R_E = 1 k, β = 120): S = 121/(1 + 120 × 1/7.78) = 121/16.4 = <b>7.4</b>, which is far more stable.</div>
+<div class="rule"><b>How to stop thermal runaway</b>
+<ol><li>Use an <b>R_E</b> (negative feedback). Divider bias is best: make R_E large and R_Th small.</li>
+<li>Keep <b>V_CE &lt; V_CC/2</b>.</li>
+<li>Use a <b>heat sink</b>. Thermal resistance is <span class="f">θ = (T_j − T_A)/P_D</span> and the condition is <span class="f">∂P_C/∂T_j &lt; 1/θ</span>.</li>
+<li>Add <b>compensation</b>: a diode, a thermistor (NTC) or a sensistor (PTC) cancels the drift.</li></ol></div>
+<div class="ex"><b>Example 6 (heat sink).</b> T_j(max) = 150 °C, T_A = 25 °C, θ = 5 °C/W, so P_D(max) = 125/5 = <b>25 W</b>.</div>
+
+<!-- ================= 4 ================= -->
+<h2 id="h">4. Hybrid (h) parameters</h2>
+<div class="rule">Treat the transistor as a <b>two-port box</b>:<br>
+<span class="f">V_be = h_ie·I_b + h_re·V_ce</span><br><span class="f">I_c = h_fe·I_b + h_oe·V_ce</span></div>
+<table><tr><th>Parameter</th><th>Meaning</th><th>Measured with</th><th>Typical value</th></tr>
+<tr><td><b>h_ie</b> (i = input)</td><td>input resistance (= βr_e)</td><td>output shorted (V_ce = 0)</td><td>~1 kΩ</td></tr>
+<tr><td><b>h_re</b> (r = reverse)</td><td>reverse voltage ratio</td><td>input open (I_b = 0)</td><td>~10⁻⁴ (usually ignored)</td></tr>
+<tr><td><b>h_fe</b> (f = forward)</td><td>current gain (= β)</td><td>output shorted</td><td>~100</td></tr>
+<tr><td><b>h_oe</b> (o = output)</td><td>output admittance (= 1/r_o)</td><td>input open</td><td>~25 µS</td></tr></table>
+<div class="hook">The second letter <b>e</b> means common emitter. Remember <b>i-r-f-o</b>: input, reverse, forward, output.</div>
+<div class="rule"><b>CE amplifier using h-parameters</b> (the same rules as Section 2, with βr_e → h_ie and β → h_fe):<br>
+<span class="f">Z_i = R_B ∥ h_ie</span> &nbsp; <span class="f">A_v = −h_fe·R_C/h_ie</span> &nbsp; <span class="f">A_i = h_fe</span> &nbsp; <span class="f">Z_o = R_C</span><br>
+If R_E is unbypassed: <span class="f">Z_b = h_ie + (1+h_fe)R_E</span> and <span class="f">A_v = −h_fe·R_C/Z_b</span>.</div>
+<div class="ex"><b>Example 7.</b> h_ie = 1 kΩ, h_fe = 100, R_B = 200 kΩ, R_C = 2 kΩ.<br>
+Z_i = 200 k ∥ 1 k ≈ <b>995 Ω</b>; A_v = −100 × 2000/1000 = <b>−200</b>; A_i = <b>100</b>; Z_o = <b>2 kΩ</b>.</div>
+<div class="rule"><b>Hybrid-π model</b> (used at high frequency):<br>
+<span class="f">g_m = I_C/26 mV</span> <span class="f">r_π = β/g_m</span> <span class="f">r_b′e = h_fe/g_m</span> <span class="f">r_bb′ = h_ie − r_b′e</span><br>
+It adds the capacitances C_e and C_c. <span class="f">f_β</span> is where β drops to 0.707β, and <span class="f">f_T = h_fe·f_β</span> is where the gain falls to 1.</div>
+
+<!-- ================= 5 ================= -->
+<h2 id="fet">5. FET and MOSFET basics</h2>
+<table><tr><th>BJT</th><th>FET</th></tr>
+<tr><td>current-controlled (I_B)</td><td><b>voltage-controlled (V_GS)</b></td></tr>
+<tr><td>bipolar (electrons and holes)</td><td><b>unipolar</b> (one carrier type)</td></tr>
+<tr><td>low Z_i (~kΩ)</td><td><b>very high Z_i</b> (the gate draws ~0 current)</td></tr>
+<tr><td>higher gain</td><td>less noise, better thermal stability, smaller size</td></tr></table>
+<h3>JFET (n-channel)</h3>
+<svg width="460" height="170" viewBox="0 0 460 170">
+ <rect x="80" y="55" width="300" height="60" fill="#dbe8ff" stroke="#000"/><text x="200" y="90" font-size="15">n-channel</text>
+ <path d="M170 55 Q230 85 290 55 Z" fill="#ffd2cc" stroke="#d93025"/><path d="M170 115 Q230 85 290 115 Z" fill="#ffd2cc" stroke="#d93025"/>
+ <text x="215" y="48" font-size="14">P (gate)</text><text x="215" y="132" font-size="14">P (gate)</text>
+ <text x="20" y="90" font-size="15">Source</text><text x="390" y="90" font-size="15">Drain</text>
+ <text x="70" y="160" font-size="14" fill="#d93025">V_GS more negative → red depletion grows → channel narrows → I_D falls</text>
+</svg>
+<div class="rule">At <b>V_GS = V_P (pinch-off)</b> the channel closes and I_D = 0.<br>
+<b>Shockley's equation:</b> <span class="f">I_D = I_DSS (1 − V_GS/V_P)²</span><br>
+Quick points: V_GS = 0 → I_DSS · V_GS = 0.3V_P → I_DSS/2 · V_GS = V_P/2 → I_DSS/4 · V_GS = V_P → 0.</div>
+<svg width="360" height="190" viewBox="0 0 360 190"><line x1="20" y1="160" x2="300" y2="160" stroke="#000"/><line x1="300" y1="160" x2="300" y2="15" stroke="#000"/>
+ <path d="M40 160 Q200 155 300 25" stroke="#1f4fbf" stroke-width="3" fill="none"/><text x="305" y="25" font-size="13">I_DSS</text>
+ <text x="30" y="178" font-size="13">V_P</text><text x="290" y="178" font-size="13">0</text><text x="120" y="178" font-size="13">← V_GS (negative)</text>
+ <text x="306" y="12" font-size="13">I_D</text><text x="100" y="80" font-size="13" fill="#1f4fbf">transfer curve (parabola)</text></svg>
+<div class="rule"><b>Parameters</b><br>
+<span class="f">g_m0 = 2·I_DSS/|V_P|</span> &nbsp; <span class="f">g_m = g_m0(1 − V_GS/V_P)</span> &nbsp; <span class="f">μ = g_m·r_d</span> (r_d = drain resistance)</div>
+<h3>MOSFET: the gate is insulated by SiO₂, so Z_i is even higher</h3>
+<table><tr><th>D-MOSFET (depletion)</th><th>E-MOSFET (enhancement)</th></tr>
+<tr><td>a channel <b>already exists</b></td><td><b>no channel</b> until V_GS &gt; V_T (threshold)</td></tr>
+<tr><td>works with V_GS negative <b>or</b> positive</td><td>n-channel needs V_GS positive</td></tr>
+<tr><td>uses the same Shockley equation</td><td><span class="f">I_D = k(V_GS − V_T)²</span></td></tr></table>
+<div class="hook">CMOS = an n-MOSFET and a p-MOSFET in series. One is always OFF, so it uses almost no power (digital ICs). Handle MOSFETs carefully: static charge can puncture the thin oxide.</div>
+<h3>FET biasing: draw the bias line and intersect it with the curve</h3>
+<table><tr><th>Bias</th><th>Bias line</th></tr><tr><td>Fixed</td><td>V_GS = −V_GG</td></tr><tr><td>Self</td><td>V_GS = −I_D·R_S</td></tr>
+<tr><td>Voltage divider</td><td>V_GS = V_G − I_D·R_S, where V_G = V_DD·R₂/(R₁+R₂)</td></tr><tr><td>E-MOSFET feedback</td><td>V_GS = V_DS</td></tr></table>
+<p>Then <span class="f">V_DS = V_DD − I_D(R_D + R_S)</span>.</p>
+<div class="rule"><b>FET AC</b> follows the same rules as the BJT, with g_m in place of 1/r_e:<br>
+<span class="f">Z_i = R_G</span> (huge) &nbsp; <span class="f">A_v = −g_m·R_D</span> (or −g_m(r_d∥R_D)) &nbsp; <span class="f">Z_o = R_D</span><br>
+Unbypassed R_S: <span class="f">A_v ≈ −g_m·R_D/(1 + g_m·R_S)</span>. Source follower: <span class="f">A_v ≈ 1</span>.</div>
+<div class="ex"><b>Example 8 (JFET fixed bias).</b> I_DSS = 10 mA, V_P = −8 V, V_GG = 2 V, V_DD = 16 V, R_D = 2 kΩ.<br>
+V_GS = <b>−2 V</b> → I_D = 10(1 − 2/8)² = 10 × 0.5625 = <b>5.625 mA</b> → V_DS = 16 − 5.625 m × 2 k = <b>4.75 V</b>.<br>
+AC: g_m0 = 2 × 10/8 = <b>2.5 mS</b> → g_m = 2.5(1 − 0.25) = <b>1.875 mS</b> → A_v = −1.875 m × 2 k = <b>−3.75</b>.</div>
+<div class="ex"><b>Example 9 (E-MOSFET).</b> k = 0.3 mA/V², V_T = 3 V, V_GS = 8 V gives I_D = 0.3 × (8 − 3)² = <b>7.5 mA</b>.</div>
+
+<!-- ================= last ================= -->
+<h2 id="last">Last-minute list (read this just before the exam)</h2>
+<div class="hook"><ol>
+<li>V_BE = 0.7 V · I_C = βI_B · I_E = (β+1)I_B · the base sees R_E × (β+1)</li>
+<li>Divider: V_B → V_E = V_B − 0.7 → I_E = V_E/R_E → V_CE</li>
+<li>r_e = 26 mV/I_E · A_v = −R_C/r_e · unbypassed ≈ −R_C/R_E · follower ≈ 1</li>
+<li>AC picture: capacitors become wires, V_CC becomes ground</li>
+<li>S: fixed = 1+β (worst), divider best · I_CO doubles every 10 °C · V_BE −2.5 mV/°C · V_CE &lt; V_CC/2</li>
+<li>h_ie = βr_e · h_fe = β · A_v = −h_fe·R_C/h_ie · f_T = h_fe·f_β</li>
+<li>I_D = I_DSS(1 − V_GS/V_P)² · E-MOS: k(V_GS − V_T)² · g_m0 = 2I_DSS/|V_P| · A_v = −g_m·R_D</li>
+</ol></div>
+<p style="text-align:center"><b>All the best! 🍀</b></p>
+</body></html>
